@@ -1,0 +1,77 @@
+[
+  {
+    "grupo": "13",
+    "desde": {
+      "madrid": {
+        "nivel1": null,
+        "nivel2": null,
+        "nivel3": null
+      },
+      "granada": {
+        "nivel1": null,
+        "nivel2": null,
+        "nivel3": null
+      }
+    }
+  },
+  {
+    "grupo": "14",
+    "desde": {
+      "madrid": {
+        "nivel1": null,
+        "nivel2": null,
+        "nivel3": null
+      },
+      "granada": {
+        "nivel1": null,
+        "nivel2": null,
+        "nivel3": null
+      }
+    }
+  },
+  {
+    "grupo": "15",
+    "desde": {
+      "madrid": {
+        "nivel1": null,
+        "nivel2": null,
+        "nivel3": null
+      },
+      "granada": {
+        "nivel1": null,
+        "nivel2": null,
+        "nivel3": null
+      }
+    }
+  },
+  {
+    "grupo": "16",
+    "desde": {
+      "madrid": {
+        "nivel1": null,
+        "nivel2": null,
+        "nivel3": null
+      },
+      "granada": {
+        "nivel1": null,
+        "nivel2": null,
+        "nivel3": null
+      }
+    }
+  },
+  {
+    "grupo": "SE (2020 / 2022)",
+    "desde": {
+      "madrid": {
+        "nivel1": null,
+        "nivel2": null,
+        "nivel3": null
+      },
+      "granada": {
+        "nivel1": null,
+        "nivel2": null,
+        "nivel3": null
+      }
+    }
+  }
+]

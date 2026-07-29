@@ -1,0 +1,80 @@
+[
+  {
+    "nombre": "Diagnóstico",
+    "slug": "diagnostico",
+    "descripcion": "Revisión completa del dispositivo con informe.",
+    "precios": {
+      "madrid": "gratuito",
+      "granada": "gratuito"
+    },
+    "visible": {
+      "madrid": true,
+      "granada": true
+    }
+  },
+  {
+    "nombre": "Limpieza por daño por líquido",
+    "slug": "limpieza-liquido",
+    "descripcion": "Apertura, limpieza por ultrasonidos y secado. No garantiza recuperación.",
+    "precios": {
+      "madrid": null,
+      "granada": null
+    },
+    "visible": {
+      "madrid": true,
+      "granada": true
+    }
+  },
+  {
+    "nombre": "Transferencia de datos",
+    "slug": "transferencia-datos",
+    "descripcion": "Paso de datos de un dispositivo a otro.",
+    "precios": {
+      "madrid": null,
+      "granada": null
+    },
+    "visible": {
+      "madrid": true,
+      "granada": true
+    }
+  },
+  {
+    "nombre": "Recuperación de datos",
+    "slug": "recuperacion-datos",
+    "descripcion": "Sobre dispositivo que no arranca. Presupuesto tras diagnóstico.",
+    "precios": {
+      "madrid": null,
+      "granada": null
+    },
+    "visible": {
+      "madrid": true,
+      "granada": true
+    }
+  },
+  {
+    "nombre": "Envío ida y vuelta",
+    "slug": "envio",
+    "descripcion": "Recogida y entrega a domicilio para reparación a distancia.",
+    "precios": {
+      "madrid": null,
+      "granada": null
+    },
+    "visible": {
+      "madrid": true,
+      "granada": true
+    }
+  },
+  {
+    "nombre": "Urgencia express",
+    "slug": "express",
+    "descripcion": "Recargo por reparación en el día con cita previa.",
+    "precios": {
+      "madrid": null,
+      "granada": null
+    },
+    "visible": {
+      "madrid": true,
+      "granada": true
+    }
+  }
+]

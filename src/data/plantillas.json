@@ -1,0 +1,6 @@
+{
+  "reparacion": "Hola, quiero consultar la reparación de {reparacion} para mi {modelo} (calidad {calidad}) en la sede de {sede}. He visto el precio de {precio} en la web.",
+  "otra-marca": "Hola, tengo un {dispositivo} que no es un iPhone y me gustaría saber si lo reparáis.",
+  "vender-iphone": "Hola, quiero vender mi {modelo}. Estado: {estado}.",
+  "reparacion-sin-precio": "Hola, quiero saber el precio de la reparación de {reparacion} para mi {modelo} en la sede de {sede}."
+}

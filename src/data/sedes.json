@@ -1,0 +1,24 @@
+[
+  {
+    "nombre": "Madrid",
+    "slug": "madrid",
+    "whatsapp": "34603343065",
+    "telefono": "603 34 30 65",
+    "direccion": "C. de Guzmán el Bueno, 89, Chamberí, 28015 Madrid",
+    "horario": "L 10:00-14:30,17:00-21:00 | M 10:00-14:30,17:00-21:00 | X 10:00-14:30,17:00-21:00 | J 10:00-14:30,17:00-21:00 | V 10:00-14:30,17:00-22:00 | S 11:00-16:00 | D cerrado",
+    "mapa": "https://www.google.com/maps/search/?api=1&query=C.+de+Guzm%C3%A1n+el+Bueno%2C+89%2C+28015+Madrid",
+    "activa": true,
+    "email": null
+  },
+  {
+    "nombre": "Granada",
+    "slug": "granada",
+    "whatsapp": "34602538863",
+    "telefono": "602 53 88 63",
+    "direccion": "C. Recogidas, 31, Ronda, 18005 Granada",
+    "horario": "L 09:00-15:00,16:00-21:00 | M 09:00-15:00,16:00-21:00 | X 09:00-21:00 | J 09:00-15:00,16:00-21:00 | V 09:00-15:00,16:00-21:00 | S 11:00-15:30,16:30-21:00 | D cerrado",
+    "mapa": "https://www.google.com/maps/search/?api=1&query=C.+Recogidas%2C+31%2C+18005+Granada",
+    "activa": true,
+    "email": null
+  }
+]

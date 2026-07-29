@@ -1,0 +1,257 @@
+[
+  {
+    "nombre": "Pantalla (cambio completo)",
+    "slug": "pantalla-completa",
+    "categoria": "Pantalla",
+    "aplica": {
+      "original": true,
+      "premium": true,
+      "economica": true
+    },
+    "tiempo": "30 – 60 min",
+    "seo": {
+      "titulo": "Cambiar pantalla de iPhone: precio por modelo",
+      "descripcion": "Precio exacto del cambio de pantalla de iPhone según modelo y calidad de repuesto: original, compatible premium o económica. Talleres en Madrid y Granada.",
+      "h1": "Cambiar la pantalla de tu iPhone",
+      "resumen": "Tres calidades de repuesto y un precio distinto para cada una: eliges tú. En la mayoría de modelos la reparación se hace en menos de una hora, con el móvil delante."
+    }
+  },
+  {
+    "nombre": "Pantalla — cambio de cristal (laminado)",
+    "slug": "pantalla-laminado",
+    "categoria": "Pantalla",
+    "aplica": {
+      "original": true,
+      "premium": false,
+      "economica": false
+    },
+    "tiempo": "24 – 48 h",
+    "seo": {
+      "titulo": "Laminado de pantalla de iPhone: cambiar el cristal",
+      "descripcion": "Si el OLED funciona y solo está roto el cristal, lo sustituimos conservando tu pantalla original. Más barato que un cambio completo. Madrid y Granada.",
+      "h1": "Cambiar solo el cristal: laminado de pantalla",
+      "resumen": "Reutilizamos tu panel original y cambiamos únicamente el cristal roto: conservas la pantalla de fábrica y el True Tone. Requiere que el OLED esté intacto."
+    }
+  },
+  {
+    "nombre": "Batería",
+    "slug": "bateria",
+    "categoria": "Energía",
+    "aplica": {
+      "original": true,
+      "premium": true,
+      "economica": false
+    },
+    "tiempo": "30 min",
+    "seo": {
+      "titulo": "Cambiar batería de iPhone: precio por modelo",
+      "descripcion": "Cambio de batería de iPhone con precio cerrado por modelo. Batería original o compatible premium, con garantía, en unos 30 minutos. Madrid y Granada.",
+      "h1": "Cambiar la batería de tu iPhone",
+      "resumen": "Si tu iPhone no llega al final del día o se apaga de golpe con el frío, la batería está agotada. Se cambia en media hora y sin cita previa."
+    }
+  },
+  {
+    "nombre": "Tapa trasera (cristal)",
+    "slug": "tapa-trasera",
+    "categoria": "Carcasa",
+    "aplica": {
+      "original": true,
+      "premium": true,
+      "economica": false
+    },
+    "tiempo": "24 h",
+    "seo": {
+      "titulo": "Cambiar la tapa trasera de un iPhone roto",
+      "descripcion": "Sustitución del cristal trasero de tu iPhone con precio cerrado por modelo y repuesto original o compatible. Talleres en Madrid y Granada.",
+      "h1": "Cambiar la tapa trasera de tu iPhone",
+      "resumen": "El cristal de atrás roto no impide usar el móvil, pero deja pasar polvo y humedad y hunde el valor de reventa. Se sustituye sin tocar el interior."
+    }
+  },
+  {
+    "nombre": "Chasis / carcasa completa",
+    "slug": "chasis",
+    "categoria": "Carcasa",
+    "aplica": {
+      "original": true,
+      "premium": true,
+      "economica": false
+    },
+    "tiempo": "24 – 48 h",
+    "seo": {
+      "titulo": "Cambiar el chasis o la carcasa de un iPhone",
+      "descripcion": "Cambio de chasis completo de iPhone: trasladamos todos los componentes a una carcasa nueva. Presupuesto por modelo en Madrid y Granada.",
+      "h1": "Cambiar el chasis de tu iPhone",
+      "resumen": "Para iPhones doblados, con el marco abierto o con golpes que impiden cerrar bien el equipo. Movemos cada componente a una carcasa nueva, uno a uno."
+    }
+  },
+  {
+    "nombre": "Cámara principal",
+    "slug": "camara-principal",
+    "categoria": "Cámara",
+    "aplica": {
+      "original": true,
+      "premium": true,
+      "economica": false
+    },
+    "tiempo": "45 min",
+    "seo": {
+      "titulo": "Reparar la cámara trasera de un iPhone",
+      "descripcion": "Fotos borrosas, cámara que no enfoca o pantalla en negro al abrirla: cambio del módulo de cámara principal con precio por modelo. Madrid y Granada.",
+      "h1": "Reparar la cámara principal de tu iPhone",
+      "resumen": "Si la cámara vibra, no enfoca o se queda en negro, casi siempre es el módulo y no el software. Se sustituye completo y se prueba antes de entregarte el móvil."
+    }
+  },
+  {
+    "nombre": "Cámara gran angular / teleobjetivo",
+    "slug": "camara-angular-tele",
+    "categoria": "Cámara",
+    "aplica": {
+      "original": true,
+      "premium": true,
+      "economica": false
+    },
+    "tiempo": "45 min",
+    "seo": {
+      "titulo": "Cambiar el gran angular o teleobjetivo del iPhone",
+      "descripcion": "Cambio del módulo de gran angular o teleobjetivo en iPhone con doble o triple cámara. Precio por modelo en nuestros talleres de Madrid y Granada.",
+      "h1": "Cambiar el gran angular o el teleobjetivo",
+      "resumen": "Cuando falla solo una de las lentes —el zoom o el gran angular— el resto sigue funcionando. Se sustituye el módulo afectado, no la cámara entera."
+    }
+  },
+  {
+    "nombre": "Cámara frontal",
+    "slug": "camara-frontal",
+    "categoria": "Cámara",
+    "aplica": {
+      "original": true,
+      "premium": true,
+      "economica": false
+    },
+    "tiempo": "45 min",
+    "seo": {
+      "titulo": "Reparar la cámara frontal de un iPhone",
+      "descripcion": "Cambio de la cámara frontal de tu iPhone con precio por modelo. Comprobamos antes si el sensor de Face ID está afectado. Madrid y Granada.",
+      "h1": "Reparar la cámara frontal de tu iPhone",
+      "resumen": "En muchos modelos la cámara frontal comparte cable con el sensor de Face ID. Lo revisamos antes de tocar nada y te decimos con claridad qué se puede recuperar."
+    }
+  },
+  {
+    "nombre": "Cristal de la lente de cámara",
+    "slug": "cristal-lente-camara",
+    "categoria": "Cámara",
+    "aplica": {
+      "original": false,
+      "premium": false,
+      "economica": true
+    },
+    "tiempo": "30 min",
+    "seo": {
+      "titulo": "Cambiar el cristal de la cámara de un iPhone",
+      "descripcion": "Si solo está roto el cristal que protege la cámara, se cambia sin tocar el módulo: es la reparación más rápida y barata. Madrid y Granada.",
+      "h1": "Cambiar el cristal de la lente de la cámara",
+      "resumen": "El cristal protector roto llena las fotos de reflejos y halos aunque la cámara esté perfecta. Se sustituye en media hora."
+    }
+  },
+  {
+    "nombre": "Puerto de carga",
+    "slug": "puerto-carga",
+    "categoria": "Conectividad",
+    "aplica": {
+      "original": true,
+      "premium": true,
+      "economica": false
+    },
+    "tiempo": "45 min",
+    "seo": {
+      "titulo": "Cambiar el puerto de carga de un iPhone",
+      "descripcion": "Tu iPhone no carga o solo carga en cierta posición: cambio del conector de carga con precio por modelo, Lightning y USB-C. Madrid y Granada.",
+      "h1": "Cambiar el puerto de carga de tu iPhone",
+      "resumen": "Si el cable baila, carga a ratos o hay que sujetarlo con la mano, suele ser el conector. Antes de cambiarlo lo limpiamos y comprobamos: a veces era solo suciedad."
+    }
+  },
+  {
+    "nombre": "Altavoz inferior",
+    "slug": "altavoz-inferior",
+    "categoria": "Audio",
+    "aplica": {
+      "original": true,
+      "premium": true,
+      "economica": false
+    },
+    "tiempo": "45 min",
+    "seo": {
+      "titulo": "Reparar el altavoz de un iPhone sin sonido",
+      "descripcion": "Sin sonido, con ruido o con la música ahogada: cambio del altavoz inferior de tu iPhone con precio cerrado por modelo. Madrid y Granada.",
+      "h1": "Reparar el altavoz de tu iPhone",
+      "resumen": "Antes de cambiar nada revisamos si es el altavoz o solo suciedad acumulada en la rejilla, que es más habitual de lo que parece."
+    }
+  },
+  {
+    "nombre": "Auricular / altavoz de llamada",
+    "slug": "auricular",
+    "categoria": "Audio",
+    "aplica": {
+      "original": true,
+      "premium": true,
+      "economica": false
+    },
+    "tiempo": "45 min",
+    "seo": {
+      "titulo": "Reparar el auricular de llamada de un iPhone",
+      "descripcion": "No oyes al hablar por teléfono o el sonido llega ahogado: cambio del altavoz de llamada con precio por modelo. Madrid y Granada.",
+      "h1": "Reparar el auricular de llamada",
+      "resumen": "Si te oyen bien pero tú no oyes nada en las llamadas, el problema está en el altavoz superior, no en el micrófono ni en la cobertura."
+    }
+  },
+  {
+    "nombre": "Botones (encendido / volumen / silencio)",
+    "slug": "botones",
+    "categoria": "Mecánica",
+    "aplica": {
+      "original": true,
+      "premium": true,
+      "economica": false
+    },
+    "tiempo": "60 min",
+    "seo": {
+      "titulo": "Reparar los botones de un iPhone",
+      "descripcion": "Botón de encendido, volumen o silencio que no responde o se queda hundido: reparación con precio por modelo en Madrid y Granada.",
+      "h1": "Reparar los botones de tu iPhone",
+      "resumen": "Botones hundidos, duros o que no hacen contacto. Se sustituye el flex completo, que es la pieza que falla de verdad, no el botón que se ve por fuera."
+    }
+  },
+  {
+    "nombre": "Vibrador (Taptic Engine)",
+    "slug": "taptic-engine",
+    "categoria": "Mecánica",
+    "aplica": {
+      "original": true,
+      "premium": true,
+      "economica": false
+    },
+    "tiempo": "45 min",
+    "seo": {
+      "titulo": "Reparar la vibración de un iPhone: Taptic Engine",
+      "descripcion": "Tu iPhone no vibra o suena a matraca al hacerlo: cambio del Taptic Engine con precio cerrado por modelo. Talleres en Madrid y Granada.",
+      "h1": "Reparar la vibración de tu iPhone",
+      "resumen": "Cuando el iPhone deja de vibrar o vibra con un ruido metálico, la pieza responsable es el Taptic Engine. Se cambia entero."
+    }
+  },
+  {
+    "nombre": "Bandeja SIM",
+    "slug": "bandeja-sim",
+    "categoria": "Mecánica",
+    "aplica": {
+      "original": false,
+      "premium": false,
+      "economica": true
+    },
+    "tiempo": "15 min",
+    "seo": {
+      "titulo": "Cambiar la bandeja SIM de un iPhone",
+      "descripcion": "Bandeja de la tarjeta SIM perdida, doblada o rota: la sustituimos en el momento y por muy poco dinero. Madrid y Granada.",
+      "h1": "Cambiar la bandeja SIM de tu iPhone",
+      "resumen": "La reparación más rápida del taller: bandeja nueva, comprobamos que la SIM hace contacto y listo. En el momento y sin cita."
+    }
+  }
+]
