@@ -1,0 +1,33 @@
+# Fuente del tarifario: se descarga del Google Sheets y no se versiona.
+# Lo que sí se versiona es el JSON que genera `npm run tarifario`: produce
+# diffs legibles y deja cada cambio de precio en un commit.
+data/*.xlsx
+data/*.csv
+
+# Red de seguridad para la regla de CLAUDE.md: en este repositorio, que es
+# público, no entran nunca costes de repuesto, márgenes ni el tarifario B2B.
+# Estos patrones son por NOMBRE de archivo, así que si alguna vez un archivo
+# legítimo se llama así, git lo va a ignorar en silencio. Comprobar con
+# `git check-ignore -v <archivo>` si algo no aparece en git status.
+*costes*
+*margenes*
+*margen*
+*_B2B*
+*-b2b*
+
+# dependencias y artefactos de build
+node_modules
+.next
+out
+
+# entorno
+.env
+.env.local
+.env.*.local
+
+# TypeScript
+*.tsbuildinfo
+
+# sistema operativo
+Thumbs.db
+.DS_Store
