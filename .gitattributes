@@ -1,0 +1,6 @@
+# Normaliza los finales de línea: en el repo LF, en el disco lo nativo.
+# Evita que un archivo tocado desde otro sistema aparezca como reescrito entero.
+* text=auto
+
+# El tarifario no se difea nunca como texto.
+*.xlsx binary
