@@ -142,6 +142,31 @@
     color: var(--color-lienzo);
   }
 
+  /* ------------------------------------------------------- sede destacada
+     El HTML lleva SIEMPRE las dos sedes, para que los precios de Granada se
+     indexen igual que los de Madrid. La cookie onfix_sede solo decide cuál se
+     resalta, y lo hace este CSS a partir del atributo data-sede que pone un
+     script mínimo en el <head>: cambiar de sede no vuelve a renderizar nada.
+
+     Se RESALTA la elegida, no se atenúa la otra. Atenuar bajaría el contraste
+     de un precio, que es justo el dato que la gente viene a leer. Sin cookie no
+     se resalta ninguna: las dos se ven igual, y eso es un estado válido. */
+  :root[data-sede="madrid"] .sede-madrid,
+  :root[data-sede="granada"] .sede-granada {
+    background-color: var(--color-acento-fondo);
+    box-shadow: inset 3px 0 0 var(--color-acento);
+  }
+
+  /* Etiqueta «Tu taller»: se renderizan las dos y el CSS enseña la que toca. */
+  .marca-sede {
+    display: none;
+  }
+
+  :root[data-sede="madrid"] .marca-sede-madrid,
+  :root[data-sede="granada"] .marca-sede-granada {
+    display: inline-block;
+  }
+
   /* Salto al contenido: visible solo con el teclado. */
   .salto-contenido {
     position: absolute;

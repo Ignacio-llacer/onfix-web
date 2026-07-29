@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Cabecera } from "@/components/Cabecera";
 import { PiePagina } from "@/components/PiePagina";
+import { SCRIPT_SEDE } from "@/lib/sede-cliente";
 import { SITIO } from "@/lib/sitio";
 import "./globals.css";
 
@@ -52,6 +53,12 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="es" className={`${sans.variable} ${mono.variable}`}>
+      <head>
+        {/* Aplica la sede preferida antes de pintar, para que quien prefiera
+            Granada no vea un instante con Madrid resaltado. No toca los
+            precios: solo pone un atributo del que tira el CSS. */}
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_SEDE }} />
+      </head>
       <body className="flex min-h-dvh flex-col">
         <a href="#contenido" className="salto-contenido">
           Saltar al contenido

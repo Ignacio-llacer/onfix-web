@@ -9,6 +9,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
+import { SelectorSede } from "./SelectorSede";
 import { NAV_PRINCIPAL } from "@/lib/sitio";
 
 /** ¿Estamos en esta sección? /reparar sigue activo dentro de /reparar/bateria. */
@@ -16,7 +17,11 @@ function esActiva(ruta: string, href: string) {
   return ruta === href || ruta.startsWith(`${href}/`);
 }
 
-export function Navegacion() {
+export function Navegacion({
+  sedes,
+}: {
+  sedes: { slug: string; nombre: string }[];
+}) {
   const ruta = usePathname();
   const [abierto, setAbierto] = useState(false);
   const idMenu = useId();
@@ -145,6 +150,16 @@ export function Navegacion() {
               );
             })}
           </ul>
+
+          {/* El selector de sede en móvil vive aquí, donde hay espacio para
+              que las dos opciones se toquen con el pulgar. */}
+          <div className="contenedor border-t border-filete py-5">
+            <SelectorSede sedes={sedes} variante="ancho" />
+            <p className="mt-2.5 text-[0.8125rem] leading-relaxed text-tenue">
+              Los precios de los dos talleres se muestran siempre. Esto solo
+              marca cuál es el tuyo.
+            </p>
+          </div>
         </nav>
       )}
     </>

@@ -52,6 +52,11 @@ Documento vivo: se actualiza a demanda. **Reconstruido el 25/07/2026** a partir 
 | D-28 | 28/07 | Tailwind v4, con un único bloque `@theme` de tokens | Dependencia de build, cero JS en runtime. Con 12 rutas evita que los estilos se desincronicen, y cuando llegue el manual de marca solo hay un archivo que tocar |
 | D-29 | 28/07 | `plantillas.json` aparte, no dentro de `sedes.json` | Las plantillas viven en la hoja `Sedes` pero son otro concepto —copy del mensaje, no datos del taller— y son comunes a las dos sedes. Meterlas dentro obligaría a cambiar `sedes.json` de array a objeto |
 | D-30 | 28/07 | Dos plantillas de reparación: con precio y **sin** precio | La plantilla original dice «He visto el precio de {precio} en la web». Sin precios publicados esa frase sería falsa en el 100% de los mensajes desde el día del lanzamiento |
+| D-31 | 29/07 | **Cada celda de precio es un taller**: su precio, su garantía y su propio botón de WhatsApp | El mensaje necesita sede + calidad. Poniendo el botón dentro de la celda, las dos salen implícitas de dónde pulsa el cliente: no hay que pedirle un paso extra ni arriesgarse a mandar el mensaje con la sede equivocada |
+| D-32 | 29/07 | Las funciones puras van en `formato.ts` y `mensaje.ts`, separadas de `tarifario.ts` | `tarifario.ts` importa `tarifas.json`, que son 228 kB. Si un componente de cliente importara de ahí, ese JSON acabaría en el bundle del navegador. Verificado: cero ids de tarifa en los chunks de cliente |
+| D-33 | 29/07 | La tabla completa se renderiza en **servidor**, dentro de un `<details>` | Los precios tienen que estar en el HTML como texto, no solo en el payload de un componente de cliente: es lo que lee un rastreador y lo que funciona si el JavaScript no carga. El `<details>` evita duplicar visualmente el bloque del selector, y su contenido sigue en el DOM |
+| D-34 | 29/07 | El selector de modelo ofrece **los 29 modelos**, no solo los que tienen precio | Un modelo sin precio publicado sigue teniendo su camino a WhatsApp. Es justo lo que permite lanzar con 434 de 435 filas pendientes |
+| D-35 | 29/07 | El resaltado de sede lo hace el **CSS** con `data-sede`, y **resalta en lugar de atenuar** | Cambiar de sede no vuelve a renderizar ninguna tabla. Y atenuar la sede no elegida bajaría el contraste de un precio, que es el dato que la gente viene a leer |
 
 ---
 
@@ -135,6 +140,24 @@ Documento vivo: se actualiza a demanda. **Reconstruido el 25/07/2026** a partir 
 ---
 
 ## 6. Registro
+
+**29/07/2026 — FASE 2: el tarifario**
+
+Entran en el Sheets los dos WhatsApp, los horarios de las dos sedes, las garantías (12 / 6 / 3 meses), la cuarta plantilla y las URLs de Maps limpias. Se decide no mostrar email y se quita su aviso del exportador: un aviso que nadie va a atender enseña a ignorar los avisos.
+
+**Primer precio real:** pantalla completa del iPhone 14 — Madrid 159 / 129 / 99, Granada 139 / 109 / 79. Diferencia constante de 20 €.
+
+Montado el tarifario: `/reparar` con las 15 reparaciones agrupadas por categoría y su «precio desde» de las dos sedes, y las 15 landings `/reparar/[reparacion]` prerenderizadas con el metadata desde los textos SEO del Sheets. 27 páginas estáticas en total.
+
+Verificado, no supuesto:
+
+- **Las seis columnas no se cruzan.** Extraído el HTML servido de `/reparar/pantalla-completa`: Madrid 159/129/99 y Granada 139/109/79, cada una en su columna. Era el error que más preocupaba y ahora es comprobable porque los números de las dos sedes son distintos.
+- **El `noindex` sale del dato.** `pantalla-completa` → `index, follow`; las otras 14 → `noindex, follow`. Cambia solo cuando llegue el precio.
+- **Los seis mensajes de WhatsApp** salen con su número de sede y su precio correctos, sin ningún hueco `{}` sin rellenar. El caso sin precio no menciona ningún precio.
+- **El bundle de cliente está limpio:** cero ids de tarifa en los chunks. Las 228 kB de `tarifas.json` no llegan al navegador.
+- **El «precio desde»** coge el mínimo de las publicables: 99 € Madrid, 79 € Granada, que es la económica.
+
+Pendiente de mirar: el nombre de reparación entra en el mensaje tal cual, y «la reparación de pantalla (cambio completo)» queda algo torpe dentro de la frase. Se arreglaría con una columna de nombre corto en la hoja `Reparaciones`.
 
 **29/07/2026 — la FASE 1 funciona pero el diseño NO está aprobado**
 
