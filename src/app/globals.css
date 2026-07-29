@@ -167,6 +167,88 @@
     display: inline-block;
   }
 
+  /* ------------------------------------------------- cuerpo de un artículo
+     El HTML lo genera marked en el build. Son unas pocas reglas en lugar de
+     una dependencia de tipografía: para un blog de texto no hace falta más. */
+  .contenido-articulo > * + * {
+    margin-top: 1.25rem;
+  }
+
+  .contenido-articulo h2 {
+    font-size: var(--text-h3);
+    margin-top: 2.5rem;
+  }
+
+  .contenido-articulo h3 {
+    font-size: 1.0625rem;
+    margin-top: 2rem;
+  }
+
+  .contenido-articulo p,
+  .contenido-articulo li {
+    line-height: 1.7;
+  }
+
+  .contenido-articulo ul,
+  .contenido-articulo ol {
+    padding-left: 1.25rem;
+  }
+
+  .contenido-articulo ul {
+    list-style: none;
+  }
+
+  .contenido-articulo ul > li {
+    position: relative;
+  }
+
+  .contenido-articulo ul > li::before {
+    content: "";
+    position: absolute;
+    left: -1.25rem;
+    top: 0.75em;
+    width: 0.625rem;
+    height: 1px;
+    background-color: var(--color-acento);
+  }
+
+  .contenido-articulo ol {
+    list-style: decimal;
+  }
+
+  .contenido-articulo li + li {
+    margin-top: 0.5rem;
+  }
+
+  .contenido-articulo a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .contenido-articulo strong {
+    font-weight: 600;
+  }
+
+  .contenido-articulo blockquote {
+    border-left: 3px solid var(--color-acento);
+    padding-left: 1.25rem;
+    color: var(--color-apagado);
+  }
+
+  .contenido-articulo code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background-color: var(--color-hundido);
+    padding: 0.1em 0.35em;
+    border-radius: 0.25rem;
+  }
+
+  .contenido-articulo hr {
+    border: 0;
+    border-top: 1px solid var(--color-filete);
+    margin-block: 2.5rem;
+  }
+
   /* Salto al contenido: visible solo con el teclado. */
   .salto-contenido {
     position: absolute;

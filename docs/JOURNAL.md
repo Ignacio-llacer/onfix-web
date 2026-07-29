@@ -57,6 +57,11 @@ Documento vivo: se actualiza a demanda. **Reconstruido el 25/07/2026** a partir 
 | D-33 | 29/07 | La tabla completa se renderiza en **servidor**, dentro de un `<details>` | Los precios tienen que estar en el HTML como texto, no solo en el payload de un componente de cliente: es lo que lee un rastreador y lo que funciona si el JavaScript no carga. El `<details>` evita duplicar visualmente el bloque del selector, y su contenido sigue en el DOM |
 | D-34 | 29/07 | El selector de modelo ofrece **los 29 modelos**, no solo los que tienen precio | Un modelo sin precio publicado sigue teniendo su camino a WhatsApp. Es justo lo que permite lanzar con 434 de 435 filas pendientes |
 | D-35 | 29/07 | El resaltado de sede lo hace el **CSS** con `data-sede`, y **resalta en lugar de atenuar** | Cambiar de sede no vuelve a renderizar ninguna tabla. Y atenuar la sede no elegida bajaría el contraste de un precio, que es el dato que la gente viene a leer |
+| D-36 | 29/07 | El horario vive en **una sola celda** con formato estricto, y se interpreta en la web | Una celda se edita y se pega de un vistazo; siete columnas no. De ese formato salen a la vez el horario agrupado que lee una persona y el `openingHoursSpecification` de schema.org, que no se puede sacar de una frase escrita a mano. El exportador valida el formato, así que una errata falla al exportar y no en la web |
+| D-37 | 29/07 | **Dos `LocalBusiness`**, uno por sede | Son dos negocios con dirección, teléfono y horario distintos. Es lo que Google necesita para el SEO local de cada ciudad, y el paso previo a las futuras páginas `/madrid` y `/granada` |
+| D-38 | 29/07 | En el `sitemap.xml` solo entra lo indexable | Incluir una URL con `noindex` es contradecirse y Search Console lo marca como error. Se deriva del mismo dato que el `noindex`, así que se rellena solo |
+| D-39 | 29/07 | Blog en markdown dentro de `content/blog`, con `gray-matter` y `marked` | Publicar un artículo es un commit y su historial es el de git: misma decisión que con los precios y por los mismos motivos. Las dos dependencias son de build y no llegan al navegador |
+| D-40 | 29/07 | Frontmatter `borrador: true` = visible en `npm run dev`, fuera de producción | Permite escribir y revisar en local sin publicar, y sin que un borrador a medias se cuele en el sitemap |
 
 ---
 
@@ -128,10 +133,13 @@ Documento vivo: se actualiza a demanda. **Reconstruido el 25/07/2026** a partir 
 | Texto "Sobre nosotros" | ⬜ Pendiente — falta material real |
 | Enfoque editorial del blog | ⬜ Pendiente |
 | Esqueleto de la web (FASE 1) | ✅ Next.js, layout, navegación, 12 rutas |
-| Tarifario en la web (FASE 2) | ⬜ Bloqueado: faltan los dos WhatsApp en el Sheets |
-| Resto de páginas (FASE 3) | ⬜ No empezado |
+| Tarifario en la web (FASE 2) | ✅ `/reparar` y las 15 landings, verificado de punta a punta |
+| Resto de páginas (FASE 3) | ✅ contacto, venta, garantía, home, sobre nosotros, blog, sitemap |
+| **Dirección visual** | ⛔ **Rechazada por Ignacio el 29/07.** Pendiente de concretar qué cambiar |
 | Logotipo en la web | ⬜ Pendiente del SVG. De momento la marca es texto |
 | Redirecciones del WordPress | ⬜ Pendiente del listado de URLs vivas |
+| Tramos de estado en `/vender-tu-iphone` | ⬜ Pendiente de confirmar con el taller |
+| Textos legales | ⬜ Pendientes de asesor. La estructura está y los marcadores dicen qué falta |
 
 ### Datos que faltan en el Sheets para desbloquear la FASE 2
 
@@ -146,6 +154,22 @@ Documento vivo: se actualiza a demanda. **Reconstruido el 25/07/2026** a partir 
 ---
 
 ## 6. Registro
+
+**29/07/2026 — FASE 3: el resto de la web**
+
+Montadas `/contacto` con las dos sedes, `/vender-tu-iphone`, `/terminos-garantia` con los datos reales del tarifario, la home, `/sobre-nosotros`, el blog leyendo markdown de `content/blog`, y `sitemap.xml` + `robots.txt`. **29 páginas, todas estáticas**: no queda ninguna ruta que se renderice en tiempo de petición.
+
+**El horario, de una celda a datos de verdad.** `src/lib/horario.ts` interpreta la celda del Sheets y produce las dos cosas que hacían falta: el horario agrupado que lee una persona y el `openingHoursSpecification` de `LocalBusiness`. El agrupado sale del dato, no escrito a mano — Madrid da «Lunes a jueves» junto y el viernes aparte porque cierra a las 22:00; Granada separa el miércoles porque es continuo. Y el exportador ahora valida el formato: día desconocido, día repetido, tramo mal escrito o tramo que cierra antes de abrir son **errores**.
+
+Dos `LocalBusiness` y no uno: son dos negocios con dirección, teléfono y horario distintos, y es lo que Google necesita para el SEO local de cada ciudad. 11 tramos por sede.
+
+**El sitemap no se contradice con el `noindex`.** Solo entra lo indexable, así que de las 15 landings solo aparece `pantalla-completa`. Pedirle a Google que indexe en el sitemap una URL que lleva `noindex` es un error que marca Search Console. Se rellena solo cuando lleguen los precios.
+
+**El blog, sin CMS.** Un artículo es un archivo `.md` en `content/blog`, así que publicarlo es un commit y su historial es el de git — la misma decisión que con los precios. Dos dependencias nuevas, las dos de build y ninguna en el navegador: `gray-matter` (75 kB) para el frontmatter y `marked` (465 kB) para el markdown. El formato está documentado en `content/blog/_LEEME.md`; los archivos que empiezan por `_` se ignoran.
+
+Queda un artículo de ejemplo con `borrador: true`: se ve con `npm run dev` pero no se publica, no entra en el sitemap y lleva `noindex, nofollow`. Está escrito **solo con textos que ya existían** en la hoja `Políticas` y en los textos SEO. Es un borrador para revisar o borrar, no contenido aprobado.
+
+`/vender-tu-iphone` no da precio (D-06) y lo explica en la propia página en lugar de dejar al visitante preguntándose por qué. Los cinco tramos de estado del dispositivo están **pendientes de confirmar con el taller**: son los que cualquiera reconoce en su móvil, no una escala de tasación.
 
 **29/07/2026 — FASE 2: el tarifario**
 

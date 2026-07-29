@@ -151,6 +151,55 @@ for (const s of sedes) {
   }
   if (!s.direccion) avisar(`Sede «${s.nombre}»: falta la dirección.`);
   if (!s.horario) avisar(`Sede «${s.nombre}»: falta el horario.`);
+  else {
+    // De esta celda sale el horario que lee una persona en /contacto y el
+    // openingHoursSpecification que Google necesita para el SEO local. Si el
+    // formato no encaja, es mejor verlo aquí que descubrir que la web publica
+    // un horario a medias.
+    const DIAS_HORARIO = ["L", "M", "X", "J", "V", "S", "D"];
+    const vistos = [];
+    for (const trozo of s.horario.split("|")) {
+      const t = trozo.trim();
+      if (!t) continue;
+      const dia = t.slice(0, 1).toUpperCase();
+      const resto = t.slice(1).trim();
+
+      if (!DIAS_HORARIO.includes(dia)) {
+        err(
+          `Sede «${s.nombre}»: en el horario, «${t.slice(0, 24)}…» no empieza por un día válido ` +
+            `(${DIAS_HORARIO.join(" ")}).`
+        );
+        continue;
+      }
+      if (vistos.includes(dia))
+        err(`Sede «${s.nombre}»: el día «${dia}» aparece dos veces en el horario.`);
+      vistos.push(dia);
+
+      if (/^cerrado$/i.test(resto)) continue;
+
+      for (const parte of resto.split(",")) {
+        const p = parte.trim();
+        if (!/^([0-2]\d:[0-5]\d)-([0-2]\d:[0-5]\d)$/.test(p))
+          err(
+            `Sede «${s.nombre}»: el tramo «${p}» del día «${dia}» no tiene el formato ` +
+              `HH:MM-HH:MM con la hora a dos dígitos (09:00, no 9:00).`
+          );
+        else {
+          const [desde, hasta] = p.split("-");
+          if (desde >= hasta)
+            err(
+              `Sede «${s.nombre}»: el tramo «${p}» del día «${dia}» cierra antes de abrir.`
+            );
+        }
+      }
+    }
+    const faltan = DIAS_HORARIO.filter((d) => !vistos.includes(d));
+    if (faltan.length)
+      avisar(
+        `Sede «${s.nombre}»: en el horario faltan los días ${faltan.join(", ")}. ` +
+          `Se darán por cerrados. Si es correcto, mejor escribirlo como «${faltan[0]} cerrado».`
+      );
+  }
   if (!s.mapa) avisar(`Sede «${s.nombre}»: falta la URL de Google Maps.`);
   else {
     // Una URL copiada de la barra de direcciones tras buscar en Google arrastra
