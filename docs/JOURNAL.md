@@ -102,6 +102,12 @@ Documento vivo: se actualiza a demanda. **Reconstruido el 25/07/2026** a partir 
 
 ## 4. Riesgos y avisos abiertos
 
+- **El cambio de marca a OnFix está hecho solo en la web.** Comprobado el 29/07 pulsando los botones de WhatsApp de verdad: los dos números son correctos y los dos mensajes llegan con el precio de su sede, pero el perfil que ve el cliente no dice OnFix.
+  - **Granada:** el perfil de WhatsApp Business se llama «TyP mobile» y tiene el logo de Tornillo y Pantalla. La ficha de Google Business también sigue como «Reparación de Móvil TyP», y esa ficha es la que trae el SEO local de Granada.
+  - **Madrid:** el número no tiene perfil de empresa, así que en el chat solo sale el número. Hay que migrar a WhatsApp Business con nombre, logo, dirección y horario.
+  - **Por qué importa:** el desajuste aparece justo después de ver el precio y pulsar para preguntar, que es el momento de máxima duda. En Granada parece que has llegado a otro negocio; en Madrid, que escribes a un particular.
+  - Nada de esto se arregla desde el repositorio. El cambio de nombre en WhatsApp puede entrar en revisión, así que conviene hacerlo con margen antes de lanzar.
+
 - **Posicionamiento fiscal/comercial (Wallapop).** Hoy se opera como vendedor particular y se evita a propósito el sello "Shop" para no aceptar devoluciones de 14 días. Una web con aspecto de marca empuja de facto hacia el estatus de tienda. No es un impedimento — es el objetivo a futuro — pero conviene que la transición sea una decisión, no un efecto colateral de la web.
 - **Precios pendientes de Luis.** Toda la estructura de tarifario está lista; los importes los pone Luis. La web no puede lanzarse con "consultar precio" en las celdas.
 - **Volatilidad de precios.** El mercado de repuestos se mueve. Revisión del tarifario cada ~60 días.
