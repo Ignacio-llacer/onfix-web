@@ -155,6 +155,32 @@ Documento vivo: se actualiza a demanda. **Reconstruido el 25/07/2026** a partir 
 
 ## 6. Registro
 
+**29/07/2026 — dirección visual: segundo intento, prototipo aparte**
+
+Tras el rechazo de la primera dirección, Ignacio pasa referencias —holguinconsulting.com, obsidianintelligence.ai, atonwebsites.com, racescout.ai— y un brief: animada e interactiva, un esquema del iPhone que **gire a la trasera** cuando la reparación es de detrás y **haga zoom a las lentes** cuando es de las lentes, texto que haga *pop*, **menos tablas**. Una sola regla dura: **paleta de negros, blancos y grises**. Sin tipografía ni paleta impuestas más allá de eso.
+
+De las cuatro referencias, **obsidianintelligence.ai es la más cercana** a lo que describe: pasos numerados, etiquetas técnicas en mono y mayúsculas, revelado con el scroll y una pieza central que cambia de estado al interactuar.
+
+**Se monta un prototipo aparte antes de tocar las 29 páginas**, para no reescribir la web dos veces sobre una suposición:
+
+> https://claude.ai/code/artifact/0366abc6-2962-4772-924b-bd2212eb843b
+
+Concepto: **el manual de servicio**. El móvil es un dibujo a línea en SVG con transformaciones 3D de CSS, no un render. Tres motivos, en orden de peso:
+
+1. **Un render fotorrealista de un iPhone es imagen comercial de Apple**, y son agresivos con eso en webs de reparación de terceros. Una ilustración técnica no.
+2. Cero librerías 3D en una web que es móvil primero: pesa kilobytes y es nítido a cualquier tamaño.
+3. Monocromo es el idioma nativo de un plano, así que la regla de paleta deja de ser una limitación. **El acento es la luz**: la pieza que se sustituye se ilumina y el resto baja a gris.
+
+Composición propuesta: **página clara con un instrumento oscuro dentro** (el visor), no toda la web a negro — por donde van Aton y RaceScout. Los precios dejan de ser rejilla: cada calidad es un bloque con los dos talleres, y siguen siendo texto real en el HTML.
+
+**Reacción de Ignacio: «no está mal».** Aprobación tibia, **no confirmada**. No dar la dirección por cerrada.
+
+Tres preguntas abiertas antes de llevarlo al Next.js:
+
+1. ¿Vale la dirección del prototipo?
+2. ¿Página clara con visor oscuro, o web entera oscura como Obsidian?
+3. ¿El verde de WhatsApp se queda fuera? La regla de monocromo lo excluye, pero es el único sitio donde el color hace un trabajo real: reconocimiento instantáneo en el punto de conversión.
+
 **29/07/2026 — FASE 3: el resto de la web**
 
 Montadas `/contacto` con las dos sedes, `/vender-tu-iphone`, `/terminos-garantia` con los datos reales del tarifario, la home, `/sobre-nosotros`, el blog leyendo markdown de `content/blog`, y `sitemap.xml` + `robots.txt`. **29 páginas, todas estáticas**: no queda ninguna ruta que se renderice en tiempo de petición.
