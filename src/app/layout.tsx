@@ -3,7 +3,7 @@ import { Bebas_Neue, Manrope } from "next/font/google";
 import { Cabecera } from "@/components/Cabecera";
 import { PiePagina } from "@/components/PiePagina";
 import { Revelar } from "@/components/Revelar";
-import { SCRIPT_SEDE } from "@/lib/sede-cliente";
+import { SCRIPT_INICIAL } from "@/lib/sede-cliente";
 import { SITIO } from "@/lib/sitio";
 import "./globals.css";
 
@@ -60,10 +60,12 @@ export default function RootLayout({
   return (
     <html lang="es" className={`${sans.variable} ${display.variable}`}>
       <head>
-        {/* Aplica la sede preferida antes de pintar, para que quien prefiera
-            Granada no vea un instante con Madrid resaltado. No toca los
-            precios: solo pone un atributo del que tira el CSS. */}
-        <script dangerouslySetInnerHTML={{ __html: SCRIPT_SEDE }} />
+        {/* Antes de pintar: aplica la sede preferida —para que quien prefiera
+            Granada no vea un instante con Madrid resaltado— y marca que hay
+            JavaScript, que es lo que habilita las animaciones de entrada. Sin
+            esa marca la página se ve entera, sin animación, en lugar de
+            quedarse en blanco. */}
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_INICIAL }} />
       </head>
       <body className="flex min-h-dvh flex-col">
         <a href="#contenido" className="salto-contenido">

@@ -244,16 +244,23 @@
     .despiece-orbita { animation: none; transform: rotateX(6deg) rotateY(-16deg); }
   }
 
-  /* ------------------------------------------------- entrada al hacer scroll */
-  [data-revelar] {
+  /* ------------------------------------------------- entrada al hacer scroll
+     El estado oculto se aplica SOLO si hay JavaScript (`data-js` lo pone el
+     script del <head>). Es quien lo enciende, así que si no llega a
+     ejecutarse el contenido se quedaría invisible para siempre. Sin
+     JavaScript, la página se ve entera y sin animación. */
+  :root[data-js] [data-revelar] {
     opacity: 0;
     transform: translateY(18px);
     transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);
   }
-  [data-revelar][data-visible="true"] { opacity: 1; transform: none; }
+  :root[data-js] [data-revelar][data-visible="true"] {
+    opacity: 1;
+    transform: none;
+  }
 
   @media (prefers-reduced-motion: reduce) {
-    [data-revelar] { opacity: 1; transform: none; }
+    :root[data-js] [data-revelar] { opacity: 1; transform: none; }
   }
 
   /* ------------------------------------------------- cuerpo de un artículo */

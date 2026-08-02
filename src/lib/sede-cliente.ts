@@ -43,11 +43,19 @@ export function guardarSedePreferida(sede: SedeSlug): void {
 }
 
 /**
- * Script que se inyecta en el <head> y corre antes de pintar.
+ * Script que se inyecta en el <head> y corre antes de pintar. Hace dos cosas.
  *
- * Sin esto, quien tenga preferencia por Granada vería un instante sin resaltar
- * antes de hidratar. Es deliberadamente mínimo y no puede fallar de forma
- * ruidosa: si algo va mal, simplemente no se resalta ninguna sede, que es el
- * mismo estado que tiene un visitante nuevo.
+ * 1. Aplica la sede preferida. Sin esto, quien prefiera Granada vería un
+ *    instante sin resaltar antes de hidratar.
+ *
+ * 2. Marca `data-js` en el <html>. Las animaciones de entrada arrancan en
+ *    opacidad cero y las enciende JavaScript; si el JavaScript no llega a
+ *    ejecutarse, ese contenido se quedaría invisible para siempre. Con esta
+ *    marca, el estado oculto solo se aplica cuando hay JavaScript: sin él la
+ *    página se ve entera, sin animación.
+ *
+ * Es deliberadamente mínimo y no puede fallar de forma ruidosa.
  */
-export const SCRIPT_SEDE = `try{var m=document.cookie.match(/(?:^|; )${COOKIE_SEDE}=(madrid|granada)/);if(m){document.documentElement.dataset.sede=m[1]}}catch(e){}`;
+export const SCRIPT_INICIAL =
+  `document.documentElement.dataset.js="1";` +
+  `try{var m=document.cookie.match(/(?:^|; )${COOKIE_SEDE}=(madrid|granada)/);if(m){document.documentElement.dataset.sede=m[1]}}catch(e){}`;
