@@ -23,7 +23,7 @@ export default function SobreNosotros() {
 
       {/* --------------------------------------------------- cómo trabajamos */}
       <section className="contenedor py-12 md:py-16">
-        <h2 className="text-h2">Cómo trabajamos</h2>
+        <h2 className="display text-h2">Cómo trabajamos</h2>
         <div className="mt-8 grid gap-8 md:grid-cols-3">
           {[
             {
@@ -44,7 +44,7 @@ export default function SobreNosotros() {
           ].map((item) => (
             <div key={item.titulo}>
               <h3 className="text-[0.9375rem] font-medium">{item.titulo}</h3>
-              <p className="mt-2 text-[0.9375rem] leading-relaxed text-apagado">
+              <p className="mt-2 text-[0.9375rem] leading-relaxed text-gris">
                 {item.texto}
               </p>
             </div>
@@ -53,16 +53,16 @@ export default function SobreNosotros() {
       </section>
 
       {/* --------------------------------------- por qué publicamos precios */}
-      <section className="border-y border-filete bg-hundido">
+      <section className="border-y border-filete bg-alzado">
         <div className="contenedor py-12">
-          <h2 className="text-h2">Por qué publicamos los precios</h2>
+          <h2 className="display text-h2">Por qué publicamos los precios</h2>
           <div className="prosa mt-4">
-            <p className="leading-relaxed text-apagado">
+            <p className="leading-relaxed text-gris">
               Casi nadie en este sector los publica. Se pide el modelo, se pide el
               teléfono y luego llega una cifra. Eso funciona para quien la da, no
               para quien la recibe.
             </p>
-            <p className="mt-4 leading-relaxed text-apagado">
+            <p className="mt-4 leading-relaxed text-gris">
               Publicarlos nos obliga a sostenerlos, y a explicar por qué el mismo
               cambio de pantalla cuesta distinto según la pieza y según el taller.
               Es más trabajo y menos margen de maniobra, pero es la única forma de
@@ -79,7 +79,7 @@ export default function SobreNosotros() {
 
       {/* -------------------------------------------------------- los talleres */}
       <section className="contenedor py-12 md:py-16">
-        <h2 className="text-h2">Los talleres</h2>
+        <h2 className="display text-h2">Los talleres</h2>
         <div className="mt-8 grid gap-8 md:grid-cols-2">
           {sedes.map((sede) => {
             const bloques = horarioAgrupado(interpretarHorario(sede.horario));
@@ -87,19 +87,19 @@ export default function SobreNosotros() {
               <div key={sede.slug} className={`sede-${sede.slug} rounded-lg border border-filete p-6`}>
                 <h3 className="text-h3">{sede.nombre}</h3>
                 {sede.direccion && (
-                  <address className="mt-2 not-italic text-[0.9375rem] text-apagado">
+                  <address className="mt-2 not-italic text-[0.9375rem] text-gris">
                     {sede.direccion}
                   </address>
                 )}
                 {bloques.length > 0 && (
-                  <p className="mt-2 text-[0.875rem] text-tenue">
+                  <p className="mt-2 text-[0.875rem] text-gris">
                     {bloques[0].dias}: {bloques[0].horas}
                   </p>
                 )}
 
                 {/* Sin foto real no se pone ninguna: una imagen de banco de
                     imágenes de un taller que no es el tuyo es peor que un hueco. */}
-                <div className="mt-5 flex min-h-32 items-center justify-center rounded-md border border-dashed border-filete-fuerte bg-hundido px-4 py-6 text-center">
+                <div className="mt-5 flex min-h-32 items-center justify-center rounded-md border border-dashed border-borde-vivo bg-alzado px-4 py-6 text-center">
                   <p className="text-[0.875rem]">
                     <Marcador>foto real del taller de {sede.nombre}</Marcador>
                   </p>
@@ -112,9 +112,9 @@ export default function SobreNosotros() {
 
       {/* ----------------------------------------------------------- quiénes */}
       <section className="contenedor border-t border-filete py-12">
-        <h2 className="text-h2">Quiénes somos</h2>
+        <h2 className="display text-h2">Quiénes somos</h2>
         <div className="prosa mt-4">
-          <p className="leading-relaxed text-apagado">
+          <p className="leading-relaxed text-gris">
             Esta parte no la puedo escribir sin datos reales, y un texto inventado
             sobre quiénes sois es exactamente lo que hace que una web parezca una
             plantilla. Hace falta:

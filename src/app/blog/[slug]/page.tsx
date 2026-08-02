@@ -42,28 +42,28 @@ export default async function Articulo({ params }: Props) {
   return (
     <article className="contenedor py-12 md:py-16">
       <div className="mx-auto max-w-[42rem]">
-        <nav aria-label="Migas de pan" className="text-[0.8125rem] text-tenue">
+        <nav aria-label="Migas de pan" className="text-[0.8125rem] text-gris">
           <Link href="/blog" className="rounded underline-offset-4 hover:underline">
             Blog
           </Link>
         </nav>
 
         <header className="mt-5">
-          <h1 className="text-h1">{articulo.titulo}</h1>
-          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.8125rem] text-tenue">
+          <h1 className="display text-h1">{articulo.titulo}</h1>
+          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.8125rem] text-gris">
             {articulo.fechaIso && (
               <time dateTime={articulo.fechaIso} className="cifra">
                 {articulo.fecha}
               </time>
             )}
             {articulo.borrador && (
-              <span className="rounded border border-dashed border-acento bg-acento-fondo px-1.5 py-0.5 font-mono text-[0.6875rem] text-acento-texto">
+              <span className="rounded border border-dashed border-borde-vivo bg-alzado px-1.5 py-0.5 font-mono text-[0.6875rem] text-gris">
                 borrador — no se publica
               </span>
             )}
           </div>
           {articulo.resumen && (
-            <p className="mt-6 text-lg leading-relaxed text-apagado">
+            <p className="mt-6 text-lg leading-relaxed text-gris">
               {articulo.resumen}
             </p>
           )}
@@ -78,17 +78,17 @@ export default async function Articulo({ params }: Props) {
         />
 
         {reparacion && (
-          <aside className="mt-12 rounded-lg border border-filete bg-hundido px-6 py-6">
-            <h2 className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-tenue">
+          <aside className="mt-12 rounded-lg border border-filete bg-alzado px-6 py-6">
+            <h2 className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-gris">
               Precio de esta reparación
             </h2>
-            <p className="mt-2 text-[0.9375rem] leading-relaxed text-apagado">
+            <p className="mt-2 text-[0.9375rem] leading-relaxed text-gris">
               El precio de {reparacion.nombre.toLowerCase()} está publicado por
               modelo y calidad de repuesto, para los dos talleres.
             </p>
             <Link
               href={`/reparar/${reparacion.slug}`}
-              className="mt-4 inline-flex min-h-11 items-center rounded-md bg-tinta px-5 py-3 font-medium text-lienzo transition-opacity hover:opacity-90"
+              className="mt-4 inline-flex min-h-11 items-center rounded-md bg-blanco px-5 py-3 font-medium text-negro transition-opacity hover:opacity-90"
             >
               Ver precios
             </Link>

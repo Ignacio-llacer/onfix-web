@@ -22,9 +22,9 @@ export default function Blog() {
 
       <div className="contenedor py-12 md:py-16">
         {lista.length === 0 ? (
-          <p className="prosa text-[0.9375rem] leading-relaxed text-apagado">
+          <p className="prosa text-[0.9375rem] leading-relaxed text-gris">
             Todavía no hay artículos publicados. Los artículos son archivos
-            markdown en <code className="text-tinta">content/blog</code>: en
+            markdown en <code className="text-blanco">content/blog</code>: en
             cuanto haya uno, aparece aquí.
           </p>
         ) : (
@@ -32,7 +32,7 @@ export default function Blog() {
             {lista.map((articulo) => (
               <li key={articulo.slug} className="border-b border-filete py-7 first:pt-0">
                 <article>
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.8125rem] text-tenue">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.8125rem] text-gris">
                     {articulo.fechaIso && (
                       <time dateTime={articulo.fechaIso} className="cifra">
                         {articulo.fecha}
@@ -45,7 +45,7 @@ export default function Blog() {
                       </>
                     )}
                     {articulo.borrador && (
-                      <span className="rounded border border-dashed border-acento bg-acento-fondo px-1.5 py-0.5 font-mono text-[0.6875rem] text-acento-texto">
+                      <span className="rounded border border-dashed border-borde-vivo bg-alzado px-1.5 py-0.5 font-mono text-[0.6875rem] text-gris">
                         borrador — no se publica
                       </span>
                     )}
@@ -61,7 +61,7 @@ export default function Blog() {
                   </h2>
 
                   {articulo.resumen && (
-                    <p className="mt-2 text-[0.9375rem] leading-relaxed text-apagado">
+                    <p className="mt-2 text-[0.9375rem] leading-relaxed text-gris">
                       {articulo.resumen}
                     </p>
                   )}

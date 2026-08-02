@@ -104,7 +104,7 @@ export function PrecioPorModelo({
       <div className="max-w-md">
         <label
           htmlFor={idSelect}
-          className="block text-[0.8125rem] font-medium text-apagado"
+          className="block text-[0.8125rem] font-medium text-gris"
         >
           Tu modelo de iPhone
         </label>
@@ -112,7 +112,7 @@ export function PrecioPorModelo({
           id={idSelect}
           value={slug}
           onChange={(e) => setSlug(e.target.value)}
-          className="mt-2 w-full appearance-none rounded-md border border-filete-fuerte bg-superficie bg-[length:1.1rem] bg-[right_0.9rem_center] bg-no-repeat px-4 py-3 pr-11 text-base"
+          className="mt-2 w-full appearance-none rounded-md border border-borde-vivo bg-celda bg-[length:1.1rem] bg-[right_0.9rem_center] bg-no-repeat px-4 py-3 pr-11 text-base"
           style={{
             backgroundImage:
               "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%235b5f63'%3E%3Cpath d='M5.5 7.5 10 12l4.5-4.5'  stroke='%235b5f63' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E\")",
@@ -136,7 +136,7 @@ export function PrecioPorModelo({
           cambiar de modelo, en lugar de dejarlo aparecer en silencio. */}
       <div aria-live="polite" className="mt-8">
         {!modelo ? (
-          <p className="text-[0.9375rem] text-tenue">
+          <p className="text-[0.9375rem] text-gris">
             Elige el modelo y verás el precio de cada calidad en los dos
             talleres.
           </p>
@@ -145,7 +145,7 @@ export function PrecioPorModelo({
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <h3 className="text-h3">{modelo.nombre}</h3>
               {tiempo && (
-                <span className="text-[0.875rem] text-tenue">
+                <span className="text-[0.875rem] text-gris">
                   en el taller: {tiempo}
                 </span>
               )}
@@ -155,12 +155,12 @@ export function PrecioPorModelo({
               {calidades.map((calidad) => (
                 <div
                   key={calidad.clave}
-                  className="overflow-hidden rounded-lg border border-filete bg-superficie"
+                  className="overflow-hidden rounded-lg border border-filete bg-celda"
                 >
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-filete px-4 py-3">
                     <span className="font-medium">{calidad.etiqueta}</span>
                     {calidad.garantia && (
-                      <span className="text-[0.8125rem] text-apagado">
+                      <span className="text-[0.8125rem] text-gris">
                         {calidad.garantia}
                       </span>
                     )}
@@ -175,10 +175,10 @@ export function PrecioPorModelo({
                           key={sede.slug}
                           className={`sede-${sede.slug} px-4 py-4`}
                         >
-                          <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-tenue">
+                          <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-gris">
                             {sede.nombre}{" "}
                             <span
-                              className={`marca-sede marca-sede-${sede.slug} rounded bg-acento/15 px-1.5 py-0.5 text-[0.625rem] tracking-normal text-acento-texto`}
+                              className={`marca-sede marca-sede-${sede.slug} rounded bg-alzado px-1.5 py-0.5 text-[0.625rem] tracking-normal text-gris`}
                             >
                               tu taller
                             </span>
@@ -189,7 +189,7 @@ export function PrecioPorModelo({
                               {formatearPrecio(precio)}
                             </p>
                           ) : (
-                            <p className="mt-1.5 text-[0.9375rem] text-apagado">
+                            <p className="mt-1.5 text-[0.9375rem] text-gris">
                               A consultar
                             </p>
                           )}
@@ -198,7 +198,7 @@ export function PrecioPorModelo({
                             <div className="mt-3">
                               <BotonWhatsapp
                                 href={href}
-                                variante="discreto"
+                                variante="linea"
                                 etiqueta={`sobre ${calidad.etiqueta} en ${sede.nombre}`}
                               >
                                 {precio !== null ? "Preguntar" : "Pedir precio"}

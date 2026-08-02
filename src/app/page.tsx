@@ -1,211 +1,268 @@
 import Link from "next/link";
 import { BotonWhatsapp } from "@/components/BotonWhatsapp";
 import { Marcador } from "@/components/Marcador";
+import {
+  Tarifario,
+  type ItemReparacion,
+  type Publicados,
+} from "@/components/despiece/Tarifario";
 import { horarioAgrupado, interpretarHorario } from "@/lib/horario";
 import {
-  formatearPrecio,
+  calidadesAplicables,
+  etiquetaCalidad,
+  getTarifa,
+  modelos,
   precioDesde,
   reparaciones,
   sedes,
   textoGarantia,
+  tienePrecioPublicado,
 } from "@/lib/tarifario";
-import type { SedeSlug } from "@/lib/tipos";
-import { enlaceOtraMarca } from "@/lib/whatsapp";
+import { CALIDADES, type SedeSlug } from "@/lib/tipos";
+import { enlaceOtraMarca, plantillasReparacion } from "@/lib/whatsapp";
 
 /* La home hereda title.default del layout: no define título propio. */
 
-/** Las reparaciones que abren el listado del Sheets: pantalla y batería. */
-const DESTACADAS = ["pantalla-completa", "bateria", "puerto-carga", "tapa-trasera"];
+/** Nombre corto para el índice, que es estrecho.
+ *  PENDIENTE: esto debería salir de una columna «Nombre corto» del Sheets. */
+function corto(nombre: string): string {
+  return nombre.split(/\s*[—(/]/)[0].trim();
+}
 
 export default function Inicio() {
-  const destacadas = DESTACADAS.map((slug) =>
-    reparaciones.find((r) => r.slug === slug)
-  ).filter((r): r is NonNullable<typeof r> => r !== undefined);
+  const items: ItemReparacion[] = reparaciones.map((r) => ({
+    slug: r.slug,
+    nombre: r.nombre,
+    corto: corto(r.nombre),
+    categoria: r.categoria ?? "Otras",
+    tiempo: r.tiempo,
+    resumen: r.seo.resumen,
+    calidades: calidadesAplicables(r).map((clave) => ({
+      clave,
+      etiqueta: etiquetaCalidad(clave),
+      garantia: textoGarantia(clave),
+    })),
+    desde: {
+      madrid: precioDesde(r.slug, "madrid"),
+      granada: precioDesde(r.slug, "granada"),
+    },
+  }));
 
+  /* Solo viajan al navegador las tarifas con algún precio publicado. Lo que no
+     está aquí es «a consultar» y no necesita dato: hoy es 1 fila de 435. */
+  const publicados: Publicados = {};
+  for (const m of modelos) {
+    for (const r of reparaciones) {
+      const t = getTarifa(m.slug, r.slug);
+      if (!t) continue;
+      const fila: Publicados[string] = { madrid: {}, granada: {} };
+      let hay = false;
+      for (const sede of ["madrid", "granada"] as SedeSlug[]) {
+        if (!t.publicable[sede]) continue;
+        for (const c of CALIDADES) {
+          const p = t.precios[sede][c];
+          if (p !== null) {
+            fila[sede][c] = p;
+            hay = true;
+          }
+        }
+      }
+      if (hay) publicados[`${m.slug}--${r.slug}`] = fila;
+    }
+  }
+
+  const conPrecio = reparaciones.filter((r) => tienePrecioPublicado(r.slug)).length;
   const otraMarca = sedes[0] ? enlaceOtraMarca(sedes[0], "dispositivo") : null;
+  const vender = sedes[0] ? enlaceOtraMarca(sedes[0], "iPhone") : null;
 
   return (
     <>
-      {/* -------------------------------------------------------------- hero */}
-      <section className="border-b border-filete">
-        <div className="contenedor py-16 md:py-24">
-          <p className="font-mono text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-acento-texto">
-            Talleres propios en Madrid y Granada
-          </p>
-          <h1 className="mt-5 max-w-3xl text-h1">
-            Reparamos tu iPhone con el precio por delante.
-          </h1>
-          <p className="prosa mt-6 text-lg leading-relaxed text-apagado">
-            Eliges modelo, reparación y calidad de repuesto, y ves lo que cuesta
-            antes de escribirnos. Sin «consultar precio» y sin sorpresas en el
-            mostrador.
-          </p>
+      {/* ==================================================== hero + tarifario */}
+      <section className="contenedor pb-16 pt-14 md:pb-24 md:pt-20">
+        <div data-revelar className="inline-flex items-center gap-2.5 border border-borde-vivo px-3.5 py-1.5">
+          <span className="h-1.5 w-1.5 rounded-full bg-blanco" aria-hidden="true" />
+          <span className="rotulo !text-blanco">
+            {conPrecio === 0
+              ? "Tarifario en publicación"
+              : conPrecio === 1
+                ? "1 reparación con precio publicado"
+                : `${conPrecio} reparaciones con precio publicado`}
+          </span>
+        </div>
 
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <Link
-              href="/reparar"
-              className="inline-flex min-h-11 items-center justify-center rounded-md bg-tinta px-6 py-3.5 font-medium text-lienzo transition-opacity hover:opacity-90"
-            >
-              Ver precios de reparación
-            </Link>
-            <Link
-              href="/vender-tu-iphone"
-              className="inline-flex min-h-11 items-center justify-center rounded-md border border-filete-fuerte px-6 py-3.5 font-medium transition-colors hover:border-tinta"
-            >
-              Vender tu iPhone
-            </Link>
+        <h1 data-revelar className="display mt-7 max-w-[18ch] text-display">
+          Reparamos iPhone con el precio a la vista
+        </h1>
+
+        <p data-revelar className="prosa mt-6 text-[1.0625rem] leading-relaxed text-gris">
+          Dos talleres propios, Madrid y Granada. Eliges reparación, modelo y
+          calidad de repuesto, y ves lo que cuesta antes de escribirnos. Los
+          precios de las dos sedes, siempre a la vista.
+        </p>
+
+        <div data-revelar className="mt-8 flex flex-wrap items-center gap-4">
+          <Link href="/reparar" className="boton boton-solido">
+            Ver el tarifario
+          </Link>
+          {otraMarca && (
+            <BotonWhatsapp href={otraMarca} variante="solido">
+              Escribir al taller
+            </BotonWhatsapp>
+          )}
+          <span className="text-[0.75rem] text-gris">
+            Diagnóstico gratuito y sin compromiso.
+          </span>
+        </div>
+
+        <div className="mt-12">
+          <Tarifario
+            reparaciones={items}
+            modelos={modelos.map((m) => ({ slug: m.slug, nombre: m.nombre }))}
+            sedes={sedes.map((s) => ({
+              slug: s.slug as SedeSlug,
+              nombre: s.nombre,
+              whatsapp: s.whatsapp,
+            }))}
+            publicados={publicados}
+            plantillas={plantillasReparacion}
+          />
+        </div>
+
+        <div className="mt-8 flex flex-wrap justify-between gap-6 border-t border-filete pt-6">
+          <p className="max-w-[62ch] text-[0.75rem] leading-relaxed text-gris">
+            Original (1 año): pieza Apple genuina o de desmontaje original;
+            conserva True Tone, Face ID y el dato de salud de batería.
+            Compatible premium (6 meses): pieza no Apple de gama alta, imagen y
+            tacto prácticamente equivalentes. Compatible económica (3 meses):
+            pieza de entrada, funciona correctamente, puede haber diferencias de
+            brillo o color.
+          </p>
+          <p className="max-w-[34ch] text-[0.75rem] leading-relaxed text-gris">
+            Solo iPhone en tarifa, desde el X y el 11. ¿Otra marca o
+            dispositivo?{" "}
+            {otraMarca && (
+              <a
+                href={otraMarca}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border-b border-borde-vivo text-blanco"
+              >
+                Escríbenos por WhatsApp
+              </a>
+            )}{" "}
+            y te decimos si podemos ayudarte.
+          </p>
+        </div>
+      </section>
+
+      {/* ============================================================ vender */}
+      <section className="border-t border-filete">
+        <div className="contenedor grid gap-14 py-16 md:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] md:items-center md:py-24">
+          <div data-revelar>
+            <p className="rotulo">Segunda línea</p>
+            <h2 className="display mt-3.5 text-h2">Compramos tu iPhone</h2>
+            <p className="mt-6 max-w-[54ch] leading-relaxed text-gris">
+              Tasación hecha en el taller, no una estimación automática. Aquí no
+              hay una calculadora que te dé una cifra bonita y luego te la baje
+              en el mostrador: lo vemos, te decimos qué pagamos y por qué.
+            </p>
+
+            <ol className="mt-8 grid gap-px border border-filete bg-filete sm:grid-cols-3">
+              {[
+                "Nos mandas el modelo y el estado por WhatsApp",
+                "Te damos un rango en el momento",
+                "Lo revisamos y cerramos el precio final",
+              ].map((paso, i) => (
+                <li key={paso} className="bg-negro p-5">
+                  <span className="display text-[1.75rem]">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <p className="mt-2 text-[0.8125rem] leading-relaxed text-gris">
+                    {paso}
+                  </p>
+                </li>
+              ))}
+            </ol>
+
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link href="/vender-tu-iphone" className="boton boton-solido">
+                Cómo funciona
+              </Link>
+              {vender && (
+                <BotonWhatsapp href={vender} variante="linea">
+                  Tasar por WhatsApp
+                </BotonWhatsapp>
+              )}
+            </div>
+          </div>
+
+          <div
+            data-revelar
+            className="flex aspect-4/5 items-end border border-borde-vivo bg-[repeating-linear-gradient(135deg,#050505_0_9px,#0c0e10_9px_18px)] p-5"
+          >
+            <span className="font-mono text-[0.75rem] text-gris">
+              [FOTO: iPhone sobre la bandeja de tasación]
+            </span>
           </div>
         </div>
       </section>
 
-      {/* ------------------------------------------------- las dos garantías */}
-      <section className="border-b border-filete bg-hundido">
-        <div className="contenedor grid gap-8 py-10 sm:grid-cols-3">
-          {[
-            {
-              titulo: "Diagnóstico gratuito",
-              texto:
-                "Lo miramos y te decimos qué tiene. Si decides no repararlo, no pagas nada.",
-            },
-            {
-              titulo: "Precio publicado",
-              texto:
-                "Por modelo y calidad de repuesto, y distinto en cada taller porque de verdad lo es.",
-            },
-            {
-              titulo: "Garantía por escrito",
-              texto: `Según la calidad de la pieza: hasta ${
-                textoGarantia("original") ?? "[PENDIENTE]"
-              }.`,
-            },
-          ].map((item) => (
-            <div key={item.titulo}>
-              <h2 className="text-[0.9375rem] font-medium">{item.titulo}</h2>
-              <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-apagado">
-                {item.texto}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* -------------------------------------------- reparaciones frecuentes */}
-      <section className="contenedor py-14 md:py-20">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className="text-h2">Lo que más nos entra</h2>
-          <Link
-            href="/reparar"
-            className="rounded text-[0.9375rem] underline underline-offset-4 hover:text-acento-texto"
-          >
-            Ver las 15 reparaciones
-          </Link>
-        </div>
-
-        <ul className="mt-8 grid gap-px overflow-hidden rounded-lg border border-filete bg-filete sm:grid-cols-2">
-          {destacadas.map((reparacion) => (
-            <li key={reparacion.slug} className="bg-superficie">
-              <Link
-                href={`/reparar/${reparacion.slug}`}
-                className="flex h-full flex-col justify-between gap-4 p-6 transition-colors hover:bg-hundido"
-              >
-                <div>
-                  <h3 className="text-h3">{reparacion.nombre}</h3>
-                  {reparacion.seo.resumen && (
-                    <p className="mt-2 text-[0.9375rem] leading-relaxed text-apagado">
-                      {reparacion.seo.resumen}
-                    </p>
-                  )}
-                </div>
-
-                <div className="flex flex-wrap gap-x-6 gap-y-1">
-                  {sedes.map((sede) => {
-                    const desde = precioDesde(reparacion.slug, sede.slug as SedeSlug);
-                    return (
-                      <p key={sede.slug} className="text-[0.8125rem]">
-                        <span className="text-tenue">{sede.nombre}: </span>
-                        {desde !== null ? (
-                          <span className="cifra font-semibold">
-                            desde {formatearPrecio(desde)}
-                          </span>
-                        ) : (
-                          <span className="text-apagado">a consultar</span>
-                        )}
-                      </p>
-                    );
-                  })}
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* ---------------------------------------------------- compramos */}
-      <section className="bloque-oscuro">
-        <div className="contenedor flex flex-col gap-8 py-14 md:flex-row md:items-center md:justify-between md:py-16">
-          <div className="prosa">
-            <h2 className="text-h2">También te lo compramos</h2>
-            <p className="mt-4 leading-relaxed text-lienzo/70">
-              Si vas a cambiar de móvil, te compramos el que tienes. Sin
-              calculadora que te dé una cifra y luego te la baje: lo vemos en el
-              taller y te damos un precio que se sostiene.
+      {/* ============================================================ taller */}
+      <section className="border-t border-filete">
+        <div className="contenedor py-16 md:py-24">
+          <div className="flex flex-wrap items-end justify-between gap-8">
+            <h2 data-revelar className="display text-h2">
+              El taller
+            </h2>
+            <p className="max-w-[44ch] text-[0.875rem] leading-relaxed text-gris">
+              Banco propio en Madrid y en Granada: la reparación se hace donde
+              dejas el móvil, sin intermediarios ni envíos a un laboratorio
+              central.{" "}
+              <Marcador>maquinaria real del taller</Marcador>
             </p>
           </div>
-          <Link
-            href="/vender-tu-iphone"
-            className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-md bg-lienzo px-6 py-3.5 font-medium text-tinta transition-opacity hover:opacity-90"
-          >
-            Ver cómo funciona
-          </Link>
-        </div>
-      </section>
 
-      {/* --------------------------------------------------------- confianza */}
-      <section className="contenedor py-14 md:py-20">
-        <h2 className="text-h2">Por qué en OnFix</h2>
-        <div className="prosa mt-5">
-          <p className="leading-relaxed text-apagado">
-            Somos dos talleres propios, con técnicos propios. La reparación se
-            hace donde dejas el móvil: no se envía a un laboratorio central ni
-            pasa por intermediarios.
-          </p>
-          <p className="mt-5 leading-relaxed text-apagado">
-            Para terminar esta sección sin inventar nada hacen falta:{" "}
-            <Marcador>años de actividad</Marcador>
-            <Marcador>número de reparaciones al mes</Marcador>
-            <Marcador>reseñas reales y de dónde salen</Marcador>
-            <Marcador>maquinaria del taller</Marcador>
-          </p>
-        </div>
-      </section>
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
+            <div
+              data-revelar
+              className="flex min-h-[26rem] items-end border border-borde-vivo bg-[repeating-linear-gradient(135deg,#050505_0_9px,#0c0e10_9px_18px)] p-5 md:col-span-2"
+            >
+              <span className="font-mono text-[0.75rem] text-gris">
+                [FOTO: banco de trabajo]
+              </span>
+            </div>
+            <div data-revelar className="grid min-h-[26rem] gap-4">
+              {["[FOTO: detalle de reparación]", "[FOTO: fachada del taller]"].map((f) => (
+                <div
+                  key={f}
+                  className="flex items-end border border-borde-vivo bg-[repeating-linear-gradient(135deg,#050505_0_9px,#0c0e10_9px_18px)] p-5"
+                >
+                  <span className="font-mono text-[0.75rem] text-gris">{f}</span>
+                </div>
+              ))}
+            </div>
+          </div>
 
-      {/* ------------------------------------------------------- las sedes */}
-      <section className="border-t border-filete bg-hundido">
-        <div className="contenedor py-14">
-          <h2 className="text-h2">Dónde estamos</h2>
-          <div className="mt-8 grid gap-6 md:grid-cols-2 md:gap-8">
+          <div className="mt-10 grid gap-8 border-t border-filete pt-8 sm:grid-cols-2">
             {sedes.map((sede) => {
               const bloques = horarioAgrupado(interpretarHorario(sede.horario));
               return (
-                <div
-                  key={sede.slug}
-                  className={`sede-${sede.slug} rounded-lg border border-filete bg-superficie p-6`}
-                >
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="text-h3">{sede.nombre}</h3>
+                <div key={sede.slug} className={`sede-${sede.slug} px-4 py-3`}>
+                  <h3 className="display text-[1.5rem]">
+                    {sede.nombre}
                     <span
-                      className={`marca-sede marca-sede-${sede.slug} rounded bg-acento/15 px-2 py-0.5 text-[0.6875rem] font-medium text-acento-texto`}
+                      className={`marca-sede marca-sede-${sede.slug} ml-2 border border-borde-vivo px-1.5 py-0.5 align-middle font-sans text-[0.5625rem] font-semibold tracking-[0.16em] text-gris`}
                     >
                       tu taller
                     </span>
-                  </div>
+                  </h3>
                   {sede.direccion && (
-                    <address className="mt-2 not-italic text-[0.9375rem] text-apagado">
+                    <address className="mt-1.5 not-italic text-[0.875rem] text-gris">
                       {sede.direccion}
                     </address>
                   )}
-                  {bloques.length > 0 && (
-                    <p className="mt-3 text-[0.875rem] text-tenue">
+                  {bloques[0] && (
+                    <p className="cifra mt-1 text-[0.8125rem] text-gris">
                       {bloques[0].dias}: {bloques[0].horas}
                     </p>
                   )}
@@ -213,26 +270,58 @@ export default function Inicio() {
               );
             })}
           </div>
-          <p className="mt-6 text-[0.9375rem]">
-            <Link href="/contacto" className="rounded underline underline-offset-4">
-              Horarios completos y cómo llegar
-            </Link>
-          </p>
         </div>
       </section>
 
-      {/* --------------------------------------------------- no es un iPhone */}
-      <section className="contenedor flex flex-col gap-6 py-12 md:flex-row md:items-center md:justify-between">
-        <div className="prosa">
-          <h2 className="text-h3">¿No es un iPhone?</h2>
-          <p className="mt-2 text-[0.9375rem] leading-relaxed text-apagado">
-            El tarifario cubre iPhone desde el X y el 11. Lo demás no está en la
-            tabla, pero cuéntanoslo y te decimos si tiene arreglo.
-          </p>
+      {/* ============================================================ equipo */}
+      <section className="border-t border-filete">
+        <div className="contenedor py-16 md:py-24">
+          <h2 data-revelar className="display text-h2">
+            Equipo y experiencia
+          </h2>
+          <div className="mt-8 grid gap-10 md:grid-cols-2">
+            <p className="leading-relaxed text-gris">
+              Técnicos propios en las dos sedes. La reparación la hace quien te
+              atiende, y se prueba delante de ti antes de entregártela.
+            </p>
+            <p className="leading-relaxed">
+              <span className="text-gris">
+                Para cerrar esta sección sin inventar nada hacen falta:
+              </span>{" "}
+              <Marcador>años</Marcador>
+              <Marcador>nº reseñas</Marcador>
+              <Marcador>nombres y función del equipo</Marcador>
+              <Marcador>nº de reparaciones al mes</Marcador>
+            </p>
+          </div>
         </div>
-        {otraMarca && (
-          <BotonWhatsapp href={otraMarca}>Preguntar por WhatsApp</BotonWhatsapp>
-        )}
+      </section>
+
+      {/* ======================================================== cierre */}
+      <section className="border-t border-filete">
+        <div className="contenedor py-20 text-center md:py-28">
+          <h2 data-revelar className="display mx-auto max-w-[16ch] text-h2">
+            ¿Te lo miramos?
+          </h2>
+          <p className="mx-auto mt-5 max-w-[46ch] leading-relaxed text-gris">
+            Cuéntanos qué le pasa y te decimos si tiene arreglo, cuánto cuesta y
+            cuándo lo tienes. Sin cita y sin compromiso.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
+            {sedes.map((sede) => {
+              const href = enlaceOtraMarca(sede, "iPhone");
+              return href ? (
+                <BotonWhatsapp
+                  key={sede.slug}
+                  href={href}
+                  etiqueta={`al taller de ${sede.nombre}`}
+                >
+                  {sede.nombre}
+                </BotonWhatsapp>
+              ) : null;
+            })}
+          </div>
+        </div>
       </section>
     </>
   );

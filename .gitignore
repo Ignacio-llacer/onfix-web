@@ -31,3 +31,6 @@ out
 # sistema operativo
 Thumbs.db
 .DS_Store
+
+# Exportaciones de diseño: son referencia visual, no código del proyecto.
+*.zip

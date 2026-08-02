@@ -69,8 +69,8 @@ export function Navegacion({
                   aria-current={activa ? "page" : undefined}
                   className={`relative block rounded px-3 py-2 text-[0.9375rem] transition-colors ${
                     activa
-                      ? "font-medium text-tinta"
-                      : "text-apagado hover:text-tinta"
+                      ? "font-medium text-blanco"
+                      : "text-gris hover:text-blanco"
                   }`}
                 >
                   {enlace.texto}
@@ -78,7 +78,7 @@ export function Navegacion({
                   {activa && (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-x-3 -bottom-px h-0.5 rounded-full bg-acento"
+                      className="absolute inset-x-3 -bottom-px h-0.5 rounded-full bg-blanco"
                     />
                   )}
                 </Link>
@@ -102,17 +102,17 @@ export function Navegacion({
           className="relative flex h-4 w-5 flex-col justify-between"
         >
           <span
-            className={`h-0.5 w-full rounded-full bg-tinta transition-transform ${
+            className={`h-0.5 w-full rounded-full bg-blanco transition-transform ${
               abierto ? "translate-y-[7px] rotate-45" : ""
             }`}
           />
           <span
-            className={`h-0.5 w-full rounded-full bg-tinta transition-opacity ${
+            className={`h-0.5 w-full rounded-full bg-blanco transition-opacity ${
               abierto ? "opacity-0" : ""
             }`}
           />
           <span
-            className={`h-0.5 w-full rounded-full bg-tinta transition-transform ${
+            className={`h-0.5 w-full rounded-full bg-blanco transition-transform ${
               abierto ? "-translate-y-[7px] -rotate-45" : ""
             }`}
           />
@@ -124,7 +124,7 @@ export function Navegacion({
         <nav
           id={idMenu}
           aria-label="Navegación principal"
-          className="absolute inset-x-0 top-full border-b border-filete bg-superficie md:hidden"
+          className="absolute inset-x-0 top-full border-b border-filete bg-celda md:hidden"
         >
           <ul className="contenedor flex flex-col py-2">
             {NAV_PRINCIPAL.map((enlace) => {
@@ -136,13 +136,13 @@ export function Navegacion({
                     aria-current={activa ? "page" : undefined}
                     className="flex items-center justify-between py-3.5 text-lg"
                   >
-                    <span className={activa ? "font-medium" : "text-apagado"}>
+                    <span className={activa ? "font-medium" : "text-gris"}>
                       {enlace.texto}
                     </span>
                     {activa && (
                       <span
                         aria-hidden="true"
-                        className="h-1.5 w-1.5 rounded-full bg-acento"
+                        className="h-1.5 w-1.5 rounded-full bg-blanco"
                       />
                     )}
                   </Link>
@@ -155,7 +155,7 @@ export function Navegacion({
               que las dos opciones se toquen con el pulgar. */}
           <div className="contenedor border-t border-filete py-5">
             <SelectorSede sedes={sedes} variante="ancho" />
-            <p className="mt-2.5 text-[0.8125rem] leading-relaxed text-tenue">
+            <p className="mt-2.5 text-[0.8125rem] leading-relaxed text-gris">
               Los precios de los dos talleres se muestran siempre. Esto solo
               marca cuál es el tuyo.
             </p>

@@ -34,15 +34,15 @@ function FichaSede({ sede }: { sede: Sede }) {
 
   return (
     <section
-      className={`sede-${sede.slug} rounded-lg border border-filete bg-superficie p-6 md:p-8`}
+      className={`sede-${sede.slug} rounded-lg border border-filete bg-celda p-6 md:p-8`}
       aria-labelledby={`sede-${sede.slug}`}
     >
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
-        <h2 id={`sede-${sede.slug}`} className="text-h2">
+        <h2 id={`sede-${sede.slug}`} className="display text-h2">
           {sede.nombre}
         </h2>
         <span
-          className={`marca-sede marca-sede-${sede.slug} rounded bg-acento/15 px-2 py-1 text-[0.6875rem] font-medium text-acento-texto`}
+          className={`marca-sede marca-sede-${sede.slug} rounded bg-alzado px-2 py-1 text-[0.6875rem] font-medium text-gris`}
         >
           tu taller
         </span>
@@ -51,7 +51,7 @@ function FichaSede({ sede }: { sede: Sede }) {
       <dl className="mt-6 space-y-5 text-[0.9375rem]">
         {sede.direccion && (
           <div>
-            <dt className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-tenue">
+            <dt className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-gris">
               Dirección
             </dt>
             <dd className="mt-1.5">
@@ -61,7 +61,7 @@ function FichaSede({ sede }: { sede: Sede }) {
                   href={sede.mapa}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1.5 inline-block rounded text-[0.875rem] underline underline-offset-4 hover:text-acento-texto"
+                  className="mt-1.5 inline-block rounded text-[0.875rem] underline underline-offset-4 hover:text-gris"
                 >
                   Ver cómo llegar
                 </a>
@@ -72,7 +72,7 @@ function FichaSede({ sede }: { sede: Sede }) {
 
         {bloques.length > 0 && (
           <div>
-            <dt className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-tenue">
+            <dt className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-gris">
               Horario
             </dt>
             <dd className="mt-1.5">
@@ -83,12 +83,12 @@ function FichaSede({ sede }: { sede: Sede }) {
                 <tbody>
                   {bloques.map((bloque) => (
                     <tr key={bloque.dias} className="align-baseline">
-                      <th scope="row" className="py-1 pr-4 font-normal text-apagado">
+                      <th scope="row" className="py-1 pr-4 font-normal text-gris">
                         {bloque.dias}
                       </th>
                       <td
                         className={`cifra py-1 text-[0.875rem] ${
-                          bloque.horas === "Cerrado" ? "text-tenue" : ""
+                          bloque.horas === "Cerrado" ? "text-gris" : ""
                         }`}
                       >
                         {bloque.horas}
@@ -103,7 +103,7 @@ function FichaSede({ sede }: { sede: Sede }) {
 
         {telefono && (
           <div>
-            <dt className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-tenue">
+            <dt className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-gris">
               Teléfono
             </dt>
             <dd className="mt-1.5">
@@ -180,7 +180,7 @@ export default function Contacto() {
         {/* Los horarios de los dos talleres no coinciden, y eso se dice en
             lugar de dejar que alguien se plante en la puerta un sábado. */}
         {algunFinDeSemana && (
-          <p className="prosa mt-8 rounded-md border border-filete bg-hundido px-5 py-4 text-[0.9375rem] leading-relaxed text-apagado">
+          <p className="prosa mt-8 rounded-md border border-filete bg-alzado px-5 py-4 text-[0.9375rem] leading-relaxed text-gris">
             Los dos talleres no abren lo mismo: fíjate en el horario de tu ciudad
             antes de venir, sobre todo el fin de semana.
           </p>
@@ -188,13 +188,13 @@ export default function Contacto() {
 
         <div className="prosa mt-12">
           <h2 className="text-h3">Antes de escribir</h2>
-          <ul className="mt-4 space-y-3 text-[0.9375rem] leading-relaxed text-apagado">
+          <ul className="mt-4 space-y-3 text-[0.9375rem] leading-relaxed text-gris">
             <li>
               Si buscas el precio de una reparación, está publicado por modelo y
               calidad de repuesto en el{" "}
               <a
                 href="/reparar"
-                className="text-tinta underline underline-offset-4"
+                className="text-blanco underline underline-offset-4"
               >
                 tarifario
               </a>

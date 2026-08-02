@@ -52,11 +52,11 @@ export function TablaPrecios({
                 key={sede.slug}
                 scope="colgroup"
                 colSpan={calidades.length}
-                className={`sede-${sede.slug} border-b border-l border-filete px-3 py-2 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-tenue`}
+                className={`sede-${sede.slug} border-b border-l border-filete px-3 py-2 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-gris`}
               >
                 {sede.nombre}{" "}
                 <span
-                  className={`marca-sede marca-sede-${sede.slug} rounded bg-acento/15 px-1.5 py-0.5 text-[0.5625rem] tracking-normal text-acento-texto`}
+                  className={`marca-sede marca-sede-${sede.slug} rounded bg-alzado px-1.5 py-0.5 text-[0.5625rem] tracking-normal text-gris`}
                 >
                   tu taller
                 </span>
@@ -66,7 +66,7 @@ export function TablaPrecios({
           <tr>
             <th
               scope="col"
-              className="border-b-2 border-tinta px-3 py-2 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-tenue"
+              className="border-b-2 border-blanco px-3 py-2 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-gris"
             >
               Modelo
             </th>
@@ -75,7 +75,7 @@ export function TablaPrecios({
                 <th
                   key={`${sede.slug}-${calidad}`}
                   scope="col"
-                  className={`sede-${sede.slug} border-b-2 border-tinta px-3 py-2 text-right text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-tenue ${
+                  className={`sede-${sede.slug} border-b-2 border-blanco px-3 py-2 text-right text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-gris ${
                     i === 0 ? "border-l border-l-filete" : ""
                   }`}
                 >
@@ -111,7 +111,7 @@ export function TablaPrecios({
                             {formatearPrecio(precio)}
                           </span>
                         ) : (
-                          <span className="text-tenue">a consultar</span>
+                          <span className="text-gris">a consultar</span>
                         )}
                       </td>
                     );
@@ -123,7 +123,7 @@ export function TablaPrecios({
         </tbody>
       </table>
 
-      <p className="mt-4 text-[0.8125rem] text-tenue">
+      <p className="mt-4 text-[0.8125rem] text-gris">
         Garantía:{" "}
         {calidades
           .map((c) => `${etiquetaCalidad(c).toLowerCase()}, ${textoGarantia(c)}`)

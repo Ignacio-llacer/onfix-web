@@ -13,12 +13,12 @@ export default function Privacidad() {
     <>
       <CabeceraPagina titulo="Política de privacidad" />
 
-      <div className="contenedor prosa py-12 text-[0.9375rem] leading-relaxed text-apagado">
+      <div className="contenedor prosa py-12 text-[0.9375rem] leading-relaxed text-gris">
         <p>
           Texto pendiente de un asesor. Un dato técnico que sí puedo aportar y
           que simplifica bastante este documento:
         </p>
-        <p className="mt-5 rounded-md border border-filete bg-superficie px-5 py-4 text-tinta">
+        <p className="mt-5 rounded-md border border-filete bg-celda px-5 py-4 text-blanco">
           Esta web <strong>no tiene formularios</strong> y{" "}
           <strong>no recoge ningún dato personal</strong>. El contacto sale hacia
           WhatsApp, así que el tratamiento de la conversación ocurre en WhatsApp
@@ -38,7 +38,7 @@ export default function Privacidad() {
         </ul>
         <p className="mt-6">
           Si más adelante se añade analítica, este documento y la página de{" "}
-          <a href="/cookies" className="text-tinta underline underline-offset-4">
+          <a href="/cookies" className="text-blanco underline underline-offset-4">
             cookies
           </a>{" "}
           hay que rehacerlos, y hará falta un banner de consentimiento que ahora

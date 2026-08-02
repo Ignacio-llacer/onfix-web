@@ -1,40 +1,27 @@
 import Link from "next/link";
 import { Marcador } from "./Marcador";
+import { horarioAgrupado, interpretarHorario } from "@/lib/horario";
+import { sedes } from "@/lib/tarifario";
 import { NAV_LEGAL, NAV_PRINCIPAL, SITIO } from "@/lib/sitio";
 
-/**
- * Pie de página. Bloque oscuro, como la pared de listones del local: cierra la
- * página y da peso al final del scroll.
- *
- * FASE 3: las dos sedes salen de sedes.json (dirección, horario, teléfono).
- * Hasta entonces van marcadas.
- */
+/** Pie minimalista: navegación, legales y las dos sedes con su horario real. */
 export function PiePagina() {
   const anio = new Date().getFullYear();
 
   return (
-    <footer className="bloque-oscuro mt-24">
-      <div className="contenedor grid gap-12 py-14 md:grid-cols-[1.3fr_1fr_1fr] md:gap-8 md:py-16">
-        {/* --------------------------------------------------------- marca */}
+    <footer className="border-t border-filete">
+      <div className="contenedor grid gap-12 py-14 md:grid-cols-[1.4fr_1fr_1fr] md:gap-10 md:py-16">
         <div>
-          <p className="text-xl font-semibold tracking-[-0.03em]">
-            {SITIO.nombre}
-          </p>
-          <p className="mt-1 text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-lienzo/45">
-            {SITIO.descriptor}
-          </p>
-          <p className="prosa mt-5 text-[0.9375rem] leading-relaxed text-lienzo/65">
+          <p className="display text-[1.75rem] tracking-[0.06em]">{SITIO.nombre}</p>
+          <p className="rotulo mt-1">{SITIO.descriptor}</p>
+          <p className="mt-5 max-w-[34ch] text-[0.9375rem] leading-relaxed text-gris">
             Servicio técnico de iPhone con taller propio en Madrid y Granada.
             Reparamos y compramos iPhone.
           </p>
         </div>
 
-        {/* ------------------------------------------------------ secciones */}
         <nav aria-labelledby="pie-secciones">
-          <h2
-            id="pie-secciones"
-            className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-lienzo/45"
-          >
+          <h2 id="pie-secciones" className="rotulo">
             Secciones
           </h2>
           <ul className="mt-4 space-y-2.5">
@@ -42,7 +29,7 @@ export function PiePagina() {
               <li key={enlace.href}>
                 <Link
                   href={enlace.href}
-                  className="text-[0.9375rem] text-lienzo/75 underline-offset-4 hover:text-lienzo hover:underline"
+                  className="text-[0.9375rem] text-gris underline-offset-4 transition-colors hover:text-blanco hover:underline"
                 >
                   {enlace.texto}
                 </Link>
@@ -51,12 +38,8 @@ export function PiePagina() {
           </ul>
         </nav>
 
-        {/* --------------------------------------------------------- legal */}
         <nav aria-labelledby="pie-legal">
-          <h2
-            id="pie-legal"
-            className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-lienzo/45"
-          >
+          <h2 id="pie-legal" className="rotulo">
             Información legal
           </h2>
           <ul className="mt-4 space-y-2.5">
@@ -64,7 +47,7 @@ export function PiePagina() {
               <li key={enlace.href}>
                 <Link
                   href={enlace.href}
-                  className="text-[0.9375rem] text-lienzo/75 underline-offset-4 hover:text-lienzo hover:underline"
+                  className="text-[0.9375rem] text-gris underline-offset-4 transition-colors hover:text-blanco hover:underline"
                 >
                   {enlace.texto}
                 </Link>
@@ -74,13 +57,42 @@ export function PiePagina() {
         </nav>
       </div>
 
-      <div className="border-t border-lienzo/12">
-        <div className="contenedor flex flex-col gap-2 py-6 text-[0.8125rem] text-lienzo/50 md:flex-row md:items-center md:justify-between">
+      {/* las dos sedes, con el horario que sale del tarifario */}
+      <div className="border-t border-filete">
+        <div className="contenedor grid gap-8 py-10 sm:grid-cols-2">
+          {sedes.map((sede) => {
+            const bloques = horarioAgrupado(interpretarHorario(sede.horario));
+            return (
+              <div key={sede.slug} className={`sede-${sede.slug} px-4 py-3`}>
+                <h2 className="display text-xl tracking-[0.05em]">
+                  {sede.nombre}
+                  <span
+                    className={`marca-sede marca-sede-${sede.slug} ml-2 border border-borde-vivo px-1.5 py-0.5 align-middle font-sans text-[0.5625rem] font-semibold tracking-[0.16em] text-gris`}
+                  >
+                    tu taller
+                  </span>
+                </h2>
+                {sede.direccion && (
+                  <address className="mt-2 not-italic text-[0.875rem] text-gris">
+                    {sede.direccion}
+                  </address>
+                )}
+                {bloques[0] && (
+                  <p className="cifra mt-1 text-[0.8125rem] text-gris">
+                    {bloques[0].dias}: {bloques[0].horas}
+                  </p>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="border-t border-filete">
+        <div className="contenedor flex flex-col gap-2 py-6 text-[0.75rem] text-gris md:flex-row md:items-center md:justify-between">
+          <p>© {anio} {SITIO.nombre}. Talleres en Madrid y Granada.</p>
           <p>
-            © {anio} {SITIO.nombre}. Talleres en Madrid y Granada.
-          </p>
-          <p>
-            <Marcador>razón social y CIF para el pie</Marcador>
+            <Marcador>razón social y CIF</Marcador>
           </p>
         </div>
       </div>

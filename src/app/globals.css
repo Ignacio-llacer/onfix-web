@@ -1,270 +1,268 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   OnFix — tokens de marca
+   OnFix — sistema visual
    --------------------------------------------------------------------------
-   Sacados del render del local: pared de listones en negro grafito, madera
-   clara cálida, tiras de LED de luz cálida, suelo beige y estantería blanca.
-   La identidad es gris, negra y oscura, así que el color de acción es la
-   propia tinta: los botones son bloques oscuros, como el mostrador. El ámbar
-   de la madera es solo un detalle — foco, estado activo, sede destacada — y
-   nunca carga con texto pequeño.
+   Portado del diseño de la home. Concepto: instrumento de precisión, no
+   lujo-moda. Negro profundo, mucho espacio negativo y la tipografía al
+   servicio de MOSTRAR el dato, porque el diferencial de OnFix es publicar el
+   precio cuando la competencia dice «consultar».
 
-   El verde está reservado a WhatsApp y no se usa en nada más, para que en
-   esta web el verde signifique una sola cosa.
+   Paleta de negros, blancos y grises. Sin color: el acento es el contraste.
 
-   Cuando llegue el manual de marca, esto es lo único que hay que tocar.
+   Contrastes calculados sobre #000, no estimados:
+     #9fa3a9  8.3:1  ✓ texto secundario (AA y AAA)
+     #5c6167  3.4:1  ✓ borde de elemento interactivo (mínimo 3:1)
+     #393d42  1.9:1  ✗ SOLO separadores decorativos: no vale para texto NI
+                       para el contorno de nada que se pulse
+     #1a1c1f  1.3:1  ✗ solo filetes de estructura
    ========================================================================== */
 
 @theme {
-  --font-sans: var(--fuente-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--fuente-mono), ui-monospace, "SFMono-Regular", monospace;
+  --font-sans: var(--fuente-sans), system-ui, sans-serif;
+  --font-display: var(--fuente-display), "Arial Narrow", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  /* superficies */
-  --color-lienzo: #faf9f7; /* fondo de página: blanco cálido, no gris frío */
-  --color-superficie: #ffffff;
-  --color-hundido: #f2f0ec; /* zonas rebajadas, filas alternas */
+  /* fondos */
+  --color-negro: #000000;
+  --color-celda: #040404;      /* superficie de tabla */
+  --color-alzado: #0d0f11;     /* celda activa, hover */
 
-  /* tinta */
-  --color-tinta: #17181a; /* texto principal y bloques oscuros */
-  --color-apagado: #5b5f63; /* texto secundario — 6.6:1 sobre lienzo */
-  --color-tenue: #797e83; /* texto terciario — 4.6:1 sobre lienzo */
+  /* filetes */
+  --color-filete: #1a1c1f;     /* estructura: decorativo */
+  --color-borde: #393d42;      /* borde decorativo, NUNCA interactivo */
+  --color-borde-vivo: #5c6167; /* borde de algo que se pulsa: 3.4:1 */
 
-  /* filetes: la web se estructura con líneas de 1px, no con sombras */
-  --color-filete: #e4e2dd;
-  --color-filete-fuerte: #cfccc6;
+  /* texto */
+  --color-blanco: #ffffff;
+  --color-gris: #9fa3a9;       /* 8.3:1 sobre negro */
 
-  /* acento ámbar, de la madera del local */
-  --color-acento: #b4762a; /* detalles y bordes: 3.6:1, suficiente para no-texto */
-  --color-acento-texto: #8f5a17; /* si el ámbar tiene que ser texto: 5.5:1 */
-  --color-acento-fondo: #f7efe2;
-
-  --color-whatsapp: #1a8f47; /* oscurecido respecto al verde de marca: 4.6:1 con texto blanco */
-
-  --text-h1: clamp(2rem, 1.35rem + 2.9vw, 3.25rem);
-  --text-h2: clamp(1.5rem, 1.25rem + 1.1vw, 2rem);
-  --text-h3: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+  --text-display: clamp(2.75rem, 1.2rem + 6.6vw, 7rem);
+  --text-h1: clamp(2.25rem, 1.4rem + 3.4vw, 4.5rem);
+  --text-h2: clamp(2rem, 1.35rem + 2.6vw, 3.75rem);
+  --text-h3: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
 }
 
 @layer base {
-  :root {
-    /* El color del anillo de foco es contextual: se sobrescribe dentro de los
-       bloques oscuros para que siempre se vea. Ver .bloque-oscuro. */
-    --foco: var(--color-tinta);
-  }
-
-  * {
-    min-width: 0;
-  }
+  * { min-width: 0; }
 
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      transition-duration: 0.01ms !important;
-    }
-  }
-
   body {
-    background-color: var(--color-lienzo);
-    color: var(--color-tinta);
+    background-color: var(--color-negro);
+    color: var(--color-blanco);
     font-family: var(--font-sans);
-    font-size: 1.0625rem; /* 17px: legible en móvil sin tener que ampliar */
+    font-size: 1.0625rem;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    font-weight: 600;
-    letter-spacing: -0.021em;
-    line-height: 1.1;
-    text-wrap: balance;
-  }
-
-  p {
     text-wrap: pretty;
   }
 
-  /* Foco visible siempre, y con separación para que no se coma la letra.
-     Nunca se elimina el outline sin sustituirlo. */
+  /* La display es condensada y solo tiene mayúsculas: vale para titulares
+     grandes y para cifras de precio, nunca para texto corrido. */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 0.9;
+    letter-spacing: 0.015em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+  p { margin: 0; }
+  ul, ol { margin: 0; padding: 0; list-style: none; }
+
+  ::selection { background: var(--color-blanco); color: var(--color-negro); }
+
   :focus-visible {
-    outline: 2px solid var(--foco);
+    outline: 2px solid var(--color-blanco);
     outline-offset: 3px;
     border-radius: 2px;
   }
 
-  /* Los números de precio en cifras tabulares: una tabla de precios sólo se
-     lee bien si las columnas de dígitos están alineadas. */
-  .cifra {
-    font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.01em;
+  /* Cifras alineadas en columna: una tabla de precios solo se lee bien así. */
+  .cifra { font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
 @layer components {
-  /* Ancho de lectura común a todas las páginas. */
   .contenedor {
     width: 100%;
-    max-width: 74rem;
+    max-width: 97.5rem;
     margin-inline: auto;
     padding-inline: 1.25rem;
   }
+  @media (min-width: 48rem) { .contenedor { padding-inline: 2.5rem; } }
 
-  @media (min-width: 48rem) {
-    .contenedor {
-      padding-inline: 2rem;
-    }
-  }
+  .prosa { max-width: 62ch; }
 
-  /* Ancho de párrafo: la línea larga es el error tipográfico más común. */
-  .prosa {
-    max-width: 38rem;
-  }
-
-  /* Bloque oscuro tipo pared de listones. Invierte la tinta y el foco. */
-  .bloque-oscuro {
-    --foco: #f0c47a;
-    background-color: var(--color-tinta);
-    color: var(--color-lienzo);
+  /* Rótulo técnico: mono en versalitas muy espaciadas. Es la voz del manual
+     de servicio y aparece en toda la web como etiqueta de sección. */
+  .rotulo {
+    font-size: 0.625rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--color-gris);
   }
 
   /* ------------------------------------------------------- sede destacada
-     El HTML lleva SIEMPRE las dos sedes, para que los precios de Granada se
-     indexen igual que los de Madrid. La cookie onfix_sede solo decide cuál se
-     resalta, y lo hace este CSS a partir del atributo data-sede que pone un
-     script mínimo en el <head>: cambiar de sede no vuelve a renderizar nada.
+     El HTML lleva SIEMPRE las dos sedes para que las dos se indexen. La
+     cookie onfix_sede solo decide cuál se marca, y lo hace este CSS desde el
+     atributo data-sede que pone un script mínimo en el <head>: cambiar de
+     sede no vuelve a renderizar ninguna tabla.
 
-     Se RESALTA la elegida, no se atenúa la otra. Atenuar bajaría el contraste
-     de un precio, que es justo el dato que la gente viene a leer. Sin cookie no
-     se resalta ninguna: las dos se ven igual, y eso es un estado válido. */
+     Se marca con un filete blanco al canto y un fondo un punto más claro.
+     No se atenúa la otra: atenuar bajaría el contraste de un precio. */
   :root[data-sede="madrid"] .sede-madrid,
   :root[data-sede="granada"] .sede-granada {
-    background-color: var(--color-acento-fondo);
-    box-shadow: inset 3px 0 0 var(--color-acento);
+    background-color: var(--color-alzado);
+    box-shadow: inset 2px 0 0 var(--color-blanco);
   }
 
-  /* Etiqueta «Tu taller»: se renderizan las dos y el CSS enseña la que toca. */
-  .marca-sede {
-    display: none;
-  }
-
+  .marca-sede { display: none; }
   :root[data-sede="madrid"] .marca-sede-madrid,
-  :root[data-sede="granada"] .marca-sede-granada {
-    display: inline-block;
+  :root[data-sede="granada"] .marca-sede-granada { display: inline-block; }
+
+  /* ------------------------------------------------------------- botones */
+  .boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 1rem 1.75rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: background-color .2s, color .2s, border-color .2s;
   }
 
-  /* ------------------------------------------------- cuerpo de un artículo
-     El HTML lo genera marked en el build. Son unas pocas reglas en lugar de
-     una dependencia de tipografía: para un blog de texto no hace falta más. */
-  .contenido-articulo > * + * {
-    margin-top: 1.25rem;
+  .boton-solido { background: var(--color-blanco); color: var(--color-negro); }
+  .boton-solido:hover { background: var(--color-gris); }
+
+  .boton-linea { border: 1px solid var(--color-borde-vivo); color: var(--color-blanco); }
+  .boton-linea:hover { border-color: var(--color-blanco); background: var(--color-alzado); }
+
+  /* ----------------------------------------------------------- despiece
+     El aparato son tres siluetas apiladas en 3D. Todo el movimiento es CSS:
+     no hay librería 3D ni secuencia de imágenes. */
+  .despiece-marco {
+    perspective: 1700px;
+    perspective-origin: 50% 44%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    height: clamp(20rem, 52vw, 38rem);
   }
 
-  .contenido-articulo h2 {
-    font-size: var(--text-h3);
-    margin-top: 2.5rem;
+  .despiece-zoom {
+    width: min(58%, 15rem);
+    aspect-ratio: 150 / 340;
+    transform-style: preserve-3d;
+    transition: transform .8s cubic-bezier(.4,.02,.2,1);
   }
 
-  .contenido-articulo h3 {
-    font-size: 1.0625rem;
-    margin-top: 2rem;
-  }
-
-  .contenido-articulo p,
-  .contenido-articulo li {
-    line-height: 1.7;
-  }
-
-  .contenido-articulo ul,
-  .contenido-articulo ol {
-    padding-left: 1.25rem;
-  }
-
-  .contenido-articulo ul {
-    list-style: none;
-  }
-
-  .contenido-articulo ul > li {
+  .despiece-orbita {
     position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    animation: orbita 20s ease-in-out infinite;
   }
 
+  .despiece-orbita svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    filter: drop-shadow(0 22px 30px rgba(0, 0, 0, .9));
+  }
+
+  @keyframes orbita {
+    0%   { transform: rotateX(7deg) rotateY(-19deg) rotateZ(-1deg) translateY(0); }
+    50%  { transform: rotateX(3deg) rotateY(-8deg) rotateZ(1deg) translateY(-8px); }
+    100% { transform: rotateX(7deg) rotateY(-19deg) rotateZ(-1deg) translateY(0); }
+  }
+
+  @keyframes despieceEntra {
+    from { opacity: 0; transform: scale(1.14); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  @keyframes despieceHalo {
+    0%   { opacity: .9; stroke-dashoffset: 0; }
+    50%  { opacity: .35; }
+    100% { opacity: .9; stroke-dashoffset: -96; }
+  }
+
+  .despiece-entra { animation: despieceEntra .55s cubic-bezier(.2,.7,.2,1) both; transform-origin: center; }
+  .despiece-halo  { animation: despieceHalo 3s linear infinite; }
+
+  @media (prefers-reduced-motion: reduce) {
+    /* Sin movimiento, pero el aparato se sigue viendo en perspectiva y la
+       pieza señalada sigue destacando: es lo que tiene que comunicar. */
+    .despiece-orbita { animation: none; transform: rotateX(6deg) rotateY(-16deg); }
+  }
+
+  /* ------------------------------------------------- entrada al hacer scroll */
+  [data-revelar] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);
+  }
+  [data-revelar][data-visible="true"] { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-revelar] { opacity: 1; transform: none; }
+  }
+
+  /* ------------------------------------------------- cuerpo de un artículo */
+  .contenido-articulo > * + * { margin-top: 1.25rem; }
+  .contenido-articulo h2 { font-size: var(--text-h3); margin-top: 2.5rem; }
+  .contenido-articulo h3 { font-size: 1.0625rem; margin-top: 2rem; }
+  .contenido-articulo p,
+  .contenido-articulo li { line-height: 1.75; color: var(--color-gris); }
+  .contenido-articulo ul, .contenido-articulo ol { padding-left: 1.25rem; }
+  .contenido-articulo ol { list-style: decimal; }
+  .contenido-articulo li + li { margin-top: .5rem; }
+  .contenido-articulo ul > li { position: relative; }
   .contenido-articulo ul > li::before {
-    content: "";
-    position: absolute;
-    left: -1.25rem;
-    top: 0.75em;
-    width: 0.625rem;
-    height: 1px;
-    background-color: var(--color-acento);
+    content: ""; position: absolute; left: -1.25rem; top: .8em;
+    width: .625rem; height: 1px; background: var(--color-borde-vivo);
   }
-
-  .contenido-articulo ol {
-    list-style: decimal;
-  }
-
-  .contenido-articulo li + li {
-    margin-top: 0.5rem;
-  }
-
-  .contenido-articulo a {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .contenido-articulo strong {
-    font-weight: 600;
-  }
-
+  .contenido-articulo strong { color: var(--color-blanco); font-weight: 600; }
+  .contenido-articulo a { text-decoration: underline; text-underline-offset: 3px; }
   .contenido-articulo blockquote {
-    border-left: 3px solid var(--color-acento);
-    padding-left: 1.25rem;
-    color: var(--color-apagado);
+    border-left: 2px solid var(--color-borde-vivo);
+    padding-left: 1.25rem; color: var(--color-gris);
   }
-
   .contenido-articulo code {
-    font-family: var(--font-mono);
-    font-size: 0.9em;
-    background-color: var(--color-hundido);
-    padding: 0.1em 0.35em;
-    border-radius: 0.25rem;
+    font-family: var(--font-mono); font-size: .9em;
+    background: var(--color-alzado); padding: .1em .35em;
   }
-
   .contenido-articulo hr {
-    border: 0;
-    border-top: 1px solid var(--color-filete);
-    margin-block: 2.5rem;
+    border: 0; border-top: 1px solid var(--color-filete); margin-block: 2.5rem;
   }
 
-  /* Salto al contenido: visible solo con el teclado. */
+  /* ------------------------------------------------------ salto de teclado */
   .salto-contenido {
-    position: absolute;
-    left: 0.75rem;
-    top: 0.75rem;
-    z-index: 100;
+    position: absolute; left: .75rem; top: .75rem; z-index: 100;
     transform: translateY(-200%);
-    background-color: var(--color-tinta);
-    color: var(--color-lienzo);
-    padding: 0.625rem 1rem;
-    border-radius: 0.375rem;
-    font-size: 0.9375rem;
-    font-weight: 500;
+    background: var(--color-blanco); color: var(--color-negro);
+    padding: .625rem 1rem; font-size: .9375rem; font-weight: 600;
   }
-
-  .salto-contenido:focus {
-    transform: translateY(0);
-  }
+  .salto-contenido:focus { transform: translateY(0); }
 }

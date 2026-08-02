@@ -1,17 +1,24 @@
-/** Encabezado común de página: un solo h1, entradilla opcional. */
+/**
+ * Encabezado común de página: rótulo técnico opcional, un solo h1 en la
+ * display y entradilla. Es lo que da la misma voz a las 29 páginas sin tener
+ * que maquetar cada una.
+ */
 export function CabeceraPagina({
+  rotulo,
   titulo,
   entradilla,
 }: {
+  rotulo?: string;
   titulo: React.ReactNode;
   entradilla?: React.ReactNode;
 }) {
   return (
     <div className="border-b border-filete">
       <div className="contenedor py-14 md:py-20">
-        <h1 className="max-w-4xl text-h1">{titulo}</h1>
+        {rotulo && <p className="rotulo mb-4">{rotulo}</p>}
+        <h1 className="display max-w-[20ch] text-h1">{titulo}</h1>
         {entradilla && (
-          <p className="prosa mt-6 text-lg leading-relaxed text-apagado">
+          <p className="prosa mt-6 text-[1.0625rem] leading-relaxed text-gris">
             {entradilla}
           </p>
         )}
@@ -39,14 +46,14 @@ export function Andamio({
       aria-label="Nota de desarrollo"
       className="contenedor my-14 max-w-3xl"
     >
-      <div className="rounded-lg border border-dashed border-filete-fuerte bg-hundido px-6 py-6">
-        <p className="font-mono text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-acento-texto">
+      <div className="rounded-lg border border-dashed border-borde-vivo bg-alzado px-6 py-6">
+        <p className="font-mono text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-gris">
           Andamio · entra en la {fase}
         </p>
-        <ul className="mt-4 space-y-2 text-[0.9375rem] text-apagado">
+        <ul className="mt-4 space-y-2 text-[0.9375rem] text-gris">
           {puntos.map((punto) => (
             <li key={punto} className="flex gap-3">
-              <span aria-hidden="true" className="mt-2.5 h-1 w-3 shrink-0 bg-filete-fuerte" />
+              <span aria-hidden="true" className="mt-2.5 h-1 w-3 shrink-0 bg-borde-vivo" />
               <span>{punto}</span>
             </li>
           ))}

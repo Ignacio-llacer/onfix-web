@@ -13,7 +13,7 @@ export default function AvisoLegal() {
     <>
       <CabeceraPagina titulo="Aviso legal" />
 
-      <div className="contenedor prosa py-12 text-[0.9375rem] leading-relaxed text-apagado">
+      <div className="contenedor prosa py-12 text-[0.9375rem] leading-relaxed text-gris">
         <p>
           Este texto lo tiene que dar un asesor: es una obligación legal con
           contenido tasado y no es algo que deba redactar yo a mano. Los datos

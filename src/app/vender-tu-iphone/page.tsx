@@ -26,8 +26,8 @@ export default function VenderTuIphone() {
 
       {/* ------------------------------------------------------ el selector */}
       <section className="contenedor py-12 md:py-16">
-        <h2 className="text-h2">Empecemos por lo básico</h2>
-        <p className="prosa mt-3 text-[0.9375rem] leading-relaxed text-apagado">
+        <h2 className="display text-h2">Empecemos por lo básico</h2>
+        <p className="prosa mt-3 text-[0.9375rem] leading-relaxed text-gris">
           Con esto ya podemos darte un rango por WhatsApp. El precio final se
           cierra cuando vemos el móvil, que es cuando se puede mirar de verdad la
           salud de la batería y si lleva piezas cambiadas.
@@ -51,17 +51,17 @@ export default function VenderTuIphone() {
       </section>
 
       {/* ------------------------------------------ por qué no hay precio ya */}
-      <section className="border-y border-filete bg-hundido">
+      <section className="border-y border-filete bg-alzado">
         <div className="contenedor py-12">
           <h2 className="text-h3">¿Por qué no te doy el precio aquí mismo?</h2>
-          <p className="prosa mt-3 text-[0.9375rem] leading-relaxed text-apagado">
+          <p className="prosa mt-3 text-[0.9375rem] leading-relaxed text-gris">
             Porque dependería de cosas que un desplegable no puede ver: la salud
             real de la batería, si la pantalla es original o ya se cambió una vez,
             si el Face ID funciona, si tiene humedad dentro. Una web que te da una
             cifra sin saber nada de eso te la va a bajar cuando llegues, y eso es
             justo lo que no queremos hacer.
           </p>
-          <p className="prosa mt-4 text-[0.9375rem] leading-relaxed text-apagado">
+          <p className="prosa mt-4 text-[0.9375rem] leading-relaxed text-gris">
             En reparación sí publicamos el precio exacto, porque ahí sí lo
             sabemos de antemano. Aquí no, y preferimos decirlo.
           </p>
@@ -92,13 +92,13 @@ export default function VenderTuIphone() {
             <li key={paso.titulo} className="flex gap-4">
               <span
                 aria-hidden="true"
-                className="cifra mt-0.5 shrink-0 text-[0.8125rem] font-semibold text-acento-texto"
+                className="cifra mt-0.5 shrink-0 text-[0.8125rem] font-semibold text-gris"
               >
                 {String(i + 1).padStart(2, "0")}
               </span>
               <div>
                 <h3 className="font-medium">{paso.titulo}</h3>
-                <p className="mt-1 text-[0.9375rem] leading-relaxed text-apagado">
+                <p className="mt-1 text-[0.9375rem] leading-relaxed text-gris">
                   {paso.texto}
                 </p>
               </div>
@@ -106,13 +106,13 @@ export default function VenderTuIphone() {
           ))}
         </ol>
 
-        <div className="prosa mt-10 rounded-md border border-filete bg-superficie px-5 py-4">
+        <div className="prosa mt-10 rounded-md border border-filete bg-celda px-5 py-4">
           <h3 className="text-[0.9375rem] font-medium">Qué traer</h3>
-          <p className="mt-2 text-[0.9375rem] leading-relaxed text-apagado">
+          <p className="mt-2 text-[0.9375rem] leading-relaxed text-gris">
             <Marcador>qué documentación pide el taller: DNI, factura, caja</Marcador>
             <Marcador>si se paga en efectivo, por Bizum o transferencia</Marcador>
           </p>
-          <p className="mt-3 text-[0.875rem] leading-relaxed text-tenue">
+          <p className="mt-3 text-[0.875rem] leading-relaxed text-gris">
             Lo que sí conviene: llevar el iPhone con la sesión de iCloud cerrada
             y «Buscar mi iPhone» desactivado. Sin eso no se puede comprar, y es
             lo que más viajes de vuelta provoca.

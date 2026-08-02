@@ -25,7 +25,7 @@ export default function Cookies() {
       />
 
       <div className="contenedor py-12">
-        <div className="prosa text-[0.9375rem] leading-relaxed text-apagado">
+        <div className="prosa text-[0.9375rem] leading-relaxed text-gris">
           <p>
             No hay cookies de publicidad, ni de analítica, ni de terceros. No se
             comparte nada con nadie y no hace falta que aceptes ningún aviso.
@@ -38,7 +38,7 @@ export default function Cookies() {
               Cookies utilizadas por onfix.es
             </caption>
             <thead>
-              <tr className="border-b border-filete-fuerte">
+              <tr className="border-b border-borde-vivo">
                 <th scope="col" className="py-3 pr-4 font-semibold">
                   Nombre
                 </th>
@@ -58,22 +58,22 @@ export default function Cookies() {
                 <td className="py-4 pr-4 align-top font-mono text-[0.875rem]">
                   onfix_sede
                 </td>
-                <td className="py-4 pr-4 align-top text-apagado">
+                <td className="py-4 pr-4 align-top text-gris">
                   Funcional, propia
                 </td>
-                <td className="py-4 pr-4 align-top text-apagado">
+                <td className="py-4 pr-4 align-top text-gris">
                   Recuerda si prefieres ver los precios del taller de Madrid o
                   del de Granada. Guarda solo eso: <code>madrid</code> o{" "}
                   <code>granada</code>. No identifica a nadie y no se usa para
                   seguirte.
                 </td>
-                <td className="py-4 align-top text-apagado">1 año</td>
+                <td className="py-4 align-top text-gris">1 año</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <div className="prosa mt-8 text-[0.9375rem] leading-relaxed text-apagado">
+        <div className="prosa mt-8 text-[0.9375rem] leading-relaxed text-gris">
           <p>
             Puedes borrarla desde los ajustes de tu navegador. Si lo haces, la
             web te mostrará los precios de las dos sedes en lugar de destacar

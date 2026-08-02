@@ -35,11 +35,11 @@ export default function TerminosGarantia() {
       <div className="contenedor py-12 md:py-16">
         {/* ------------------------------------------- garantía por calidad */}
         <section>
-          <h2 className="text-h2">Garantía por calidad de repuesto</h2>
-          <p className="prosa mt-3 text-[0.9375rem] leading-relaxed text-apagado">
+          <h2 className="display text-h2">Garantía por calidad de repuesto</h2>
+          <p className="prosa mt-3 text-[0.9375rem] leading-relaxed text-gris">
             No todas las piezas duran lo mismo ni cuestan lo mismo, así que no
             llevan la misma garantía. El precio de cada calidad está en el{" "}
-            <a href="/reparar" className="text-tinta underline underline-offset-4">
+            <a href="/reparar" className="text-blanco underline underline-offset-4">
               tarifario
             </a>
             .
@@ -51,14 +51,14 @@ export default function TerminosGarantia() {
                 Garantía y características de cada calidad de repuesto
               </caption>
               <thead>
-                <tr className="border-b-2 border-tinta">
-                  <th scope="col" className="py-2.5 pr-6 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-tenue">
+                <tr className="border-b-2 border-blanco">
+                  <th scope="col" className="py-2.5 pr-6 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-gris">
                     Calidad
                   </th>
-                  <th scope="col" className="py-2.5 pr-6 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-tenue">
+                  <th scope="col" className="py-2.5 pr-6 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-gris">
                     Garantía
                   </th>
-                  <th scope="col" className="py-2.5 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-tenue">
+                  <th scope="col" className="py-2.5 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-gris">
                     Qué es
                   </th>
                 </tr>
@@ -80,7 +80,7 @@ export default function TerminosGarantia() {
                           <Marcador>meses de garantía</Marcador>
                         )}
                       </td>
-                      <td className="py-4 leading-relaxed text-apagado">
+                      <td className="py-4 leading-relaxed text-gris">
                         {descripcionCalidad(calidad) ?? (
                           <Marcador>descripción de la calidad</Marcador>
                         )}
@@ -92,7 +92,7 @@ export default function TerminosGarantia() {
             </table>
           </div>
 
-          <p className="mt-5 text-[0.875rem] text-tenue">
+          <p className="mt-5 text-[0.875rem] text-gris">
             En cada reparación se indica qué calidades existen: no todas se pueden
             aplicar a todas las piezas.
           </p>
@@ -101,15 +101,15 @@ export default function TerminosGarantia() {
         {/* --------------------------------------------------- condiciones */}
         {condiciones.length > 0 && (
           <section className="mt-14">
-            <h2 className="text-h2">Condiciones generales</h2>
+            <h2 className="display text-h2">Condiciones generales</h2>
             <ul className="prosa mt-6 space-y-4">
               {condiciones.map((condicion) => (
                 <li key={condicion} className="flex gap-3 text-[0.9375rem] leading-relaxed">
                   <span
                     aria-hidden="true"
-                    className="mt-2.5 h-1 w-3 shrink-0 bg-acento"
+                    className="mt-2.5 h-1 w-3 shrink-0 bg-blanco"
                   />
-                  <span className={condicion.includes("[PENDIENTE") ? "text-apagado" : ""}>
+                  <span className={condicion.includes("[PENDIENTE") ? "text-gris" : ""}>
                     {condicion}
                   </span>
                 </li>
@@ -120,16 +120,16 @@ export default function TerminosGarantia() {
 
         {/* ------------------------------------------------- cómo reclamar */}
         <section className="mt-14">
-          <h2 className="text-h2">Cómo usar la garantía</h2>
-          <p className="prosa mt-3 text-[0.9375rem] leading-relaxed text-apagado">
+          <h2 className="display text-h2">Cómo usar la garantía</h2>
+          <p className="prosa mt-3 text-[0.9375rem] leading-relaxed text-gris">
             Con el resguardo de la reparación, en el mismo taller donde se hizo.
             Si la pieza ha fallado y entra en garantía, se sustituye sin coste.
           </p>
-          <p className="prosa mt-4 text-[0.9375rem] leading-relaxed text-apagado">
+          <p className="prosa mt-4 text-[0.9375rem] leading-relaxed text-gris">
             <Marcador>plazo para reclamar y si hace falta cita</Marcador>
             <Marcador>si la garantía se puede usar en la otra sede</Marcador>
           </p>
-          <p className="prosa mt-5 text-[0.875rem] leading-relaxed text-tenue">
+          <p className="prosa mt-5 text-[0.875rem] leading-relaxed text-gris">
             Estas condiciones no sustituyen a los derechos que te da la ley como
             consumidor. El texto legal completo tiene que revisarlo un asesor:{" "}
             <Marcador>revisión legal de esta página</Marcador>

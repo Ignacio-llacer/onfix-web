@@ -38,25 +38,25 @@ function DesdePorSede({ reparacion }: { reparacion: Reparacion }) {
         return (
           <div
             key={sede.slug}
-            className={`sede-${sede.slug} bg-superficie px-3 py-2.5`}
+            className={`sede-${sede.slug} bg-celda px-3 py-2.5`}
           >
-            <p className="text-[0.625rem] font-semibold uppercase tracking-[0.12em] text-tenue">
+            <p className="text-[0.625rem] font-semibold uppercase tracking-[0.12em] text-gris">
               {sede.nombre}{" "}
               <span
-                className={`marca-sede marca-sede-${sede.slug} rounded bg-acento/15 px-1 py-0.5 text-[0.5625rem] tracking-normal text-acento-texto`}
+                className={`marca-sede marca-sede-${sede.slug} rounded bg-alzado px-1 py-0.5 text-[0.5625rem] tracking-normal text-gris`}
               >
                 tu taller
               </span>
             </p>
             {desde !== null ? (
               <p className="mt-0.5">
-                <span className="text-[0.75rem] text-tenue">desde </span>
+                <span className="text-[0.75rem] text-gris">desde </span>
                 <span className="cifra text-lg font-semibold">
                   {formatearPrecio(desde)}
                 </span>
               </p>
             ) : (
-              <p className="mt-0.5 text-[0.875rem] text-apagado">A consultar</p>
+              <p className="mt-0.5 text-[0.875rem] text-gris">A consultar</p>
             )}
           </div>
         );
@@ -79,9 +79,9 @@ export default function Reparar() {
       />
 
       {/* --------------------------------------------- calidades y garantía */}
-      <section className="border-b border-filete bg-hundido">
+      <section className="border-b border-filete bg-alzado">
         <div className="contenedor py-10">
-          <h2 className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-tenue">
+          <h2 className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-gris">
             Las tres calidades de repuesto
           </h2>
           <dl className="mt-5 grid gap-6 md:grid-cols-3 md:gap-8">
@@ -92,12 +92,12 @@ export default function Reparar() {
                   <dt className="flex flex-wrap items-baseline gap-x-2">
                     <span className="font-medium">{etiquetaCalidad(calidad)}</span>
                     {garantia && (
-                      <span className="text-[0.8125rem] text-acento-texto">
+                      <span className="text-[0.8125rem] text-gris">
                         {garantia}
                       </span>
                     )}
                   </dt>
-                  <dd className="mt-1.5 text-[0.9375rem] leading-relaxed text-apagado">
+                  <dd className="mt-1.5 text-[0.9375rem] leading-relaxed text-gris">
                     {/* Los textos son los de la hoja Políticas del tarifario. */}
                     {descripcionCalidad(calidad)}
                   </dd>
@@ -112,7 +112,7 @@ export default function Reparar() {
       <div className="contenedor py-14">
         {grupos.map((grupo) => (
           <section key={grupo.categoria} className="mb-14 last:mb-0">
-            <h2 className="border-b-2 border-tinta pb-2 text-[0.6875rem] font-semibold uppercase tracking-[0.14em]">
+            <h2 className="border-b-2 border-blanco pb-2 text-[0.6875rem] font-semibold uppercase tracking-[0.14em]">
               {grupo.categoria}
             </h2>
 
@@ -135,11 +135,11 @@ export default function Reparar() {
                           </Link>
                         </h3>
                         {reparacion.seo.resumen && (
-                          <p className="prosa mt-2 text-[0.9375rem] leading-relaxed text-apagado">
+                          <p className="prosa mt-2 text-[0.9375rem] leading-relaxed text-gris">
                             {reparacion.seo.resumen}
                           </p>
                         )}
-                        <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.8125rem] text-tenue">
+                        <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.8125rem] text-gris">
                           {reparacion.tiempo && <span>{reparacion.tiempo}</span>}
                           <span aria-hidden="true">·</span>
                           <span>
@@ -161,11 +161,11 @@ export default function Reparar() {
       </div>
 
       {/* ------------------------------------------------- no es un iPhone */}
-      <section className="border-y border-filete bg-hundido">
+      <section className="border-y border-filete bg-alzado">
         <div className="contenedor flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
           <div className="prosa">
             <h2 className="text-h3">¿No es un iPhone?</h2>
-            <p className="mt-2 text-[0.9375rem] leading-relaxed text-apagado">
+            <p className="mt-2 text-[0.9375rem] leading-relaxed text-gris">
               El tarifario cubre iPhone desde el X y el 11. Cualquier otra marca
               o dispositivo no está en la tabla, pero eso no significa que no lo
               veamos: cuéntanoslo y te decimos si tiene arreglo y cuánto cuesta.
@@ -180,15 +180,15 @@ export default function Reparar() {
       {/* ----------------------------------------------------- letra pequeña */}
       {condiciones.length > 0 && (
         <div className="contenedor py-12">
-          <h2 className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-tenue">
+          <h2 className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-gris">
             Condiciones
           </h2>
-          <ul className="prosa mt-4 space-y-2.5 text-[0.875rem] leading-relaxed text-apagado">
+          <ul className="prosa mt-4 space-y-2.5 text-[0.875rem] leading-relaxed text-gris">
             {condiciones.map((condicion) => (
               <li key={condicion} className="flex gap-3">
                 <span
                   aria-hidden="true"
-                  className="mt-2.5 h-1 w-2.5 shrink-0 bg-filete-fuerte"
+                  className="mt-2.5 h-1 w-2.5 shrink-0 bg-borde-vivo"
                 />
                 <span>{condicion}</span>
               </li>

@@ -69,7 +69,7 @@ export function FormularioVenta({
   }
 
   const claseSelect =
-    "mt-2 w-full appearance-none rounded-md border border-filete-fuerte bg-superficie bg-[length:1.1rem] bg-[right_0.9rem_center] bg-no-repeat px-4 py-3 pr-11 text-base";
+    "mt-2 w-full appearance-none rounded-md border border-borde-vivo bg-celda bg-[length:1.1rem] bg-[right_0.9rem_center] bg-no-repeat px-4 py-3 pr-11 text-base";
   const flecha = {
     backgroundImage:
       "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 7.5 10 12l4.5-4.5' stroke='%235b5f63' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E\")",
@@ -79,7 +79,7 @@ export function FormularioVenta({
     <div>
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
-          <label htmlFor={idModelo} className="block text-[0.8125rem] font-medium text-apagado">
+          <label htmlFor={idModelo} className="block text-[0.8125rem] font-medium text-gris">
             Qué modelo vendes
           </label>
           <select
@@ -103,7 +103,7 @@ export function FormularioVenta({
         </div>
 
         <div>
-          <label htmlFor={idEstado} className="block text-[0.8125rem] font-medium text-apagado">
+          <label htmlFor={idEstado} className="block text-[0.8125rem] font-medium text-gris">
             En qué estado está
           </label>
           <select
@@ -125,13 +125,13 @@ export function FormularioVenta({
 
       <div aria-live="polite" className="mt-8">
         {!listo ? (
-          <p className="text-[0.9375rem] text-tenue">
+          <p className="text-[0.9375rem] text-gris">
             Elige el modelo y el estado y te damos el número del taller que
             prefieras, con los datos ya escritos en el mensaje.
           </p>
         ) : (
           <>
-            <p className="text-[0.9375rem] text-apagado">
+            <p className="text-[0.9375rem] text-gris">
               Escribe al taller que te venga mejor. Te contestamos con el precio
               que te podemos dar y, si te encaja, lo cerramos allí mismo.
             </p>

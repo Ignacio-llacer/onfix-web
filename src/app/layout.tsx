@@ -1,27 +1,32 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Bebas_Neue, Manrope } from "next/font/google";
 import { Cabecera } from "@/components/Cabecera";
 import { PiePagina } from "@/components/PiePagina";
+import { Revelar } from "@/components/Revelar";
 import { SCRIPT_SEDE } from "@/lib/sede-cliente";
 import { SITIO } from "@/lib/sitio";
 import "./globals.css";
 
 /**
- * Las dos familias se autoalojan en el build: no hay ni una petición a un
- * dominio externo en tiempo de ejecución, y por tanto no hay salto de
- * maquetación al cargar la fuente.
+ * Las dos familias se autoalojan en el build.
  *
- * La mono no es decorativa: es la que compone los precios en cifras tabulares.
+ * El diseño las enlazaba desde el CDN de Google, lo que añade dos conexiones a
+ * un dominio ajeno antes de poder pintar texto y mete un salto de maquetación
+ * en cada carga. Autoalojadas no hay ni una petición externa.
+ *
+ * Bebas Neue solo tiene mayúsculas y un peso: sirve para titulares grandes y
+ * para las cifras de precio, nunca para texto corrido.
  */
-const sans = Geist({
+const display = Bebas_Neue({
   subsets: ["latin"],
-  variable: "--fuente-sans",
+  weight: "400",
+  variable: "--fuente-display",
   display: "swap",
 });
 
-const mono = Geist_Mono({
+const sans = Manrope({
   subsets: ["latin"],
-  variable: "--fuente-mono",
+  variable: "--fuente-sans",
   display: "swap",
 });
 
@@ -45,14 +50,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#17181a",
+  themeColor: "#000000",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" className={`${sans.variable} ${mono.variable}`}>
+    <html lang="es" className={`${sans.variable} ${display.variable}`}>
       <head>
         {/* Aplica la sede preferida antes de pintar, para que quien prefiera
             Granada no vea un instante con Madrid resaltado. No toca los
@@ -71,6 +77,9 @@ export default function RootLayout({
         </main>
 
         <PiePagina />
+
+        {/* Un solo observador para toda la página, y se desconecta al terminar. */}
+        <Revelar />
       </body>
     </html>
   );

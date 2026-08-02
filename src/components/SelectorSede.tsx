@@ -44,7 +44,7 @@ export function SelectorSede({ sedes, variante = "compacto" }: Props) {
       <legend
         className={
           ancho
-            ? "mb-2 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-tenue"
+            ? "mb-2 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-gris"
             : "sr-only"
         }
       >
@@ -52,7 +52,7 @@ export function SelectorSede({ sedes, variante = "compacto" }: Props) {
       </legend>
 
       <div
-        className={`flex rounded-md border border-filete bg-superficie p-0.5 ${
+        className={`flex rounded-md border border-filete bg-celda p-0.5 ${
           ancho ? "w-full" : ""
         }`}
       >
@@ -74,8 +74,8 @@ export function SelectorSede({ sedes, variante = "compacto" }: Props) {
                 htmlFor={id}
                 className={`block cursor-pointer rounded px-3 py-1.5 text-center text-[0.8125rem] font-medium transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--foco)] ${
                   activa
-                    ? "bg-tinta text-lienzo"
-                    : "text-apagado hover:text-tinta"
+                    ? "bg-blanco text-negro"
+                    : "text-gris hover:text-blanco"
                 } ${ancho ? "py-2.5 text-[0.9375rem]" : ""}`}
               >
                 {s.nombre}
