@@ -23,10 +23,23 @@ import { enlaceOtraMarca, plantillasReparacion } from "@/lib/whatsapp";
 
 /* La home hereda title.default del layout: no define título propio. */
 
-/** Nombre corto para el índice, que es estrecho.
- *  PENDIENTE: esto debería salir de una columna «Nombre corto» del Sheets. */
+/**
+ * Nombre corto para el índice, que es una columna estrecha.
+ *
+ * Quita el paréntesis final y corta en la primera barra, pero CONSERVA lo que
+ * va tras la raya: sin eso, «Pantalla (cambio completo)» y «Pantalla — cambio
+ * de cristal (laminado)» se quedaban las dos en «Pantalla» y en el índice
+ * aparecían dos entradas idénticas.
+ *
+ * PENDIENTE: esto lo resolvería bien una columna «Nombre corto» en la hoja
+ * `Reparaciones`, que es donde vive el nombre de cada reparación.
+ */
 function corto(nombre: string): string {
-  return nombre.split(/\s*[—(/]/)[0].trim();
+  return nombre
+    .replace(/\s*\([^)]*\)\s*$/, "")
+    .split("/")[0]
+    .trim()
+    .replace(/\s*—\s*/, " · ");
 }
 
 export default function Inicio() {

@@ -1,26 +1,18 @@
 "use client";
 
 /**
- * El explorador del tarifario: eliges reparación y modelo, y ves el despiece y
- * el precio exacto de las dos sedes.
+ * El explorador del tarifario: eliges reparación, modelo y calidad de
+ * repuesto, y ves el despiece y el precio de las dos sedes.
  *
- * Un solo componente de cliente porque las partes comparten estado, y
- * partirlo obligaría a montar un contexto para nada.
+ * Un solo componente de cliente porque las partes comparten estado.
  *
- * MÓVIL PRIMERO. Las decisiones que lo condicionan todo:
+ * MÓVIL PRIMERO. Hasta `lg`, reparación y modelo se eligen con <select>
+ * nativos: veintinueve chips son diez filas de botones en un móvil, y un
+ * índice con scroll propio dentro de una página que ya hace scroll es una
+ * trampa. En escritorio se pintan como índice y chips, que es donde hay sitio.
  *
- *  - Reparación y modelo se eligen con <select> nativos hasta `lg`. Veintinueve
- *    chips de modelo son diez filas de botones en un móvil, y un índice con
- *    scroll interno dentro de una página que ya hace scroll es una trampa. El
- *    desplegable del sistema es mejor que cualquier cosa que yo dibuje.
- *  - En escritorio esos mismos datos se pintan como índice y chips, que es
- *    donde hay sitio y donde se agradece verlo todo a la vez.
- *  - La sección de precios enseña SOLO la reparación elegida. El mock ponía las
- *    quince, que en móvil son 135 bloques apilados y además duplican /reparar.
- *    La página ya tiene un selector: usarlo es la respuesta.
- *
- * Sobre el peso: aquí no llegan las 435 filas del tarifario. Llegan solo las
- * publicables; lo que falta es «a consultar» y no necesita dato.
+ * Sobre el peso: aquí no llegan las 435 filas del tarifario, solo las
+ * publicables. Lo ausente es un precio por publicar y no necesita dato.
  */
 
 import { useMemo, useState } from "react";
@@ -31,7 +23,17 @@ import { BotonWhatsapp } from "../BotonWhatsapp";
 import { SelectorSede } from "../SelectorSede";
 import { formatearPrecio } from "@/lib/formato";
 import { construirEnlace, textoReparacion, type PlantillasReparacion } from "@/lib/mensaje";
+import { useSedePreferida } from "@/lib/usar-sede";
 import type { Calidad, SedeSlug } from "@/lib/tipos";
+
+/**
+ * Qué se pinta donde todavía no hay precio.
+ *
+ * En desarrollo, un marcador visible: así se ve la maqueta completa y se
+ * juzga el diseño sin que los huecos distraigan. En producción NO puede salir
+ * un «XXX» a un cliente, así que ahí se dice lo que es.
+ */
+const HUECO_PRECIO = process.env.NODE_ENV === "production" ? "A consultar" : "XXX €";
 
 export type ItemReparacion = {
   slug: string;
@@ -54,15 +56,7 @@ type Props = {
   sedes: SedeBoton[];
   publicados: Publicados;
   plantillas: PlantillasReparacion;
-  /**
-   * Modelo con el que arranca la página.
-   *
-   * Lo calcula el servidor: el más nuevo que tenga precio publicado para la
-   * primera reparación. Sin esto arrancaba en el iPhone 16 Pro Max, que aún no
-   * tiene precio, y lo primero que veía un visitante eran seis «a consultar»
-   * en vez del tarifario funcionando. Cuando estén todos los precios, el más
-   * nuevo volverá a ser el que salga: no hay nada codificado a mano.
-   */
+  /** Modelo con el que arranca: el más nuevo que tenga precio publicado. */
   modeloInicial: string;
 };
 
@@ -85,6 +79,8 @@ export function Tarifario({
 }: Props) {
   const [slugRep, setSlugRep] = useState(reparaciones[0]?.slug ?? "");
   const [slugMod, setSlugMod] = useState(modeloInicial);
+  const [calidadElegida, setCalidadElegida] = useState<Calidad | null>(null);
+  const sedePreferida = useSedePreferida();
 
   const reparacion = reparaciones.find((r) => r.slug === slugRep) ?? reparaciones[0];
   const modelo = modelos.find((m) => m.slug === slugMod) ?? modelos[0];
@@ -102,13 +98,25 @@ export function Tarifario({
 
   if (!reparacion || !modelo) return null;
 
-  function precio(sede: SedeSlug, calidad: Calidad): number | null {
-    return publicados[`${modelo!.slug}--${reparacion!.slug}`]?.[sede]?.[calidad] ?? null;
+  /* La calidad elegida puede no existir en la reparación nueva —el laminado
+     solo tiene original—, así que se valida en cada render en lugar de
+     sincronizarla con un efecto. */
+  const calidad =
+    calidadElegida && reparacion.calidades.some((c) => c.clave === calidadElegida)
+      ? calidadElegida
+      : reparacion.calidades[0].clave;
+
+  /* Antes de hidratar no se sabe la sede preferida: se usa la primera, que es
+     un valor válido y no un hueco. */
+  const sedeFoco = sedePreferida ?? sedes[0].slug;
+
+  function precio(sede: SedeSlug, cal: Calidad): number | null {
+    return publicados[`${modelo!.slug}--${reparacion!.slug}`]?.[sede]?.[cal] ?? null;
   }
 
-  function enlace(sede: SedeBoton, calidad: Calidad) {
-    const p = precio(sede.slug, calidad);
-    const etiqueta = reparacion!.calidades.find((c) => c.clave === calidad)?.etiqueta ?? "";
+  function enlace(sede: SedeBoton, cal: Calidad) {
+    const p = precio(sede.slug, cal);
+    const etiqueta = reparacion!.calidades.find((c) => c.clave === cal)?.etiqueta ?? "";
     const texto = textoReparacion(
       plantillas,
       {
@@ -125,9 +133,7 @@ export function Tarifario({
 
   return (
     <>
-      {/* ================================================== elegir, en móvil
-          Dos desplegables nativos y el conmutador de sede. Es lo primero que
-          se ve y cabe en una pantalla. */}
+      {/* ================================================== elegir, en móvil */}
       <div className="flex flex-col gap-4 border-t border-filete py-6 lg:hidden">
         <div>
           <label htmlFor="rep-movil" className="rotulo mb-2 block">
@@ -212,9 +218,9 @@ export function Tarifario({
         </div>
       </div>
 
-      {/* ============================================== despiece y precio */}
-      <div className="grid gap-5 border-t border-filete pt-6 lg:grid-cols-[minmax(11rem,15rem)_minmax(0,1.5fr)_minmax(0,1fr)]">
-        {/* índice: solo en escritorio, donde hay sitio para verlo entero */}
+      {/* ================================== índice · despiece · ficha */}
+      <div className="grid gap-5 border-t border-filete pt-6 lg:grid-cols-[minmax(10rem,13rem)_minmax(0,1.15fr)_minmax(20rem,0.95fr)]">
+        {/* índice: solo en escritorio */}
         <div className="hidden flex-col gap-3.5 lg:flex">
           <span className="rotulo">Elige la reparación</span>
           <div className="flex flex-col gap-4">
@@ -225,13 +231,14 @@ export function Tarifario({
                 </div>
                 {cat.items.map((r) => {
                   const on = r.slug === reparacion.slug;
+                  const d = r.desde[sedeFoco];
                   return (
                     <button
                       key={r.slug}
                       type="button"
                       onClick={() => setSlugRep(r.slug)}
                       aria-pressed={on}
-                      className={`flex items-center justify-between gap-3 border px-3 py-2.5 text-left transition-colors ${
+                      className={`flex items-center justify-between gap-2 border px-3 py-2.5 text-left transition-colors ${
                         on
                           ? "border-blanco bg-alzado"
                           : "border-transparent text-gris hover:border-borde-vivo"
@@ -241,9 +248,7 @@ export function Tarifario({
                         {r.corto}
                       </span>
                       <span className="cifra whitespace-nowrap text-[0.6875rem] text-gris">
-                        {r.desde.madrid !== null
-                          ? `desde ${formatearPrecio(r.desde.madrid)}`
-                          : "consultar"}
+                        {d !== null ? `desde ${formatearPrecio(d)}` : HUECO_PRECIO}
                       </span>
                     </button>
                   );
@@ -264,103 +269,118 @@ export function Tarifario({
           <Despiece reparacion={reparacion.slug} />
         </div>
 
-        {/* ficha */}
+        {/* ------------------------------------------------------- la ficha */}
         <div
-          className="flex flex-col gap-5 border border-filete bg-celda p-5"
+          className="flex flex-col border border-filete bg-celda p-5 sm:p-6"
           aria-live="polite"
         >
-          <div>
+          <div className="flex items-baseline justify-between gap-4">
             <span className="rotulo">{reparacion.categoria}</span>
-            <h3 className="display mt-2 text-[1.75rem]">{reparacion.nombre}</h3>
-            {reparacion.tiempo && (
-              <p className="rotulo mt-2">En taller · {reparacion.tiempo}</p>
-            )}
+            {reparacion.tiempo && <span className="rotulo">{reparacion.tiempo}</span>}
           </div>
 
+          <h3 className="display mt-3 text-[1.875rem]">{reparacion.nombre}</h3>
+
           {reparacion.resumen && (
-            <p className="text-[0.875rem] leading-relaxed text-gris">
+            <p className="mt-4 border-t border-filete pt-4 text-[0.875rem] leading-relaxed text-gris">
               {reparacion.resumen}
             </p>
           )}
 
-          <Link href={`/reparar/${reparacion.slug}`} className="boton boton-linea w-full">
-            Ver los 29 modelos
-          </Link>
-        </div>
-      </div>
-
-      {/* ==================================== precio del modelo elegido
-          Solo la reparación seleccionada. El índice completo vive en /reparar
-          y no tiene sentido duplicarlo aquí: la página ya tiene un selector. */}
-      <div id="precios" className="mt-14 scroll-mt-24">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="rotulo">Tarifa pública · IVA incluido</p>
-            <h2 className="display mt-3 text-h2">
-              {reparacion.corto} · {modelo.nombre}
-            </h2>
+          {/* calidades: solo las que existen para esta reparación */}
+          <p className="rotulo mt-6">Elige calidad de repuesto</p>
+          <div className="mt-3 flex flex-col gap-2">
+            {reparacion.calidades.map((c) => {
+              const on = c.clave === calidad;
+              const p = precio(sedeFoco, c.clave);
+              return (
+                <button
+                  key={c.clave}
+                  type="button"
+                  onClick={() => setCalidadElegida(c.clave)}
+                  aria-pressed={on}
+                  className={`flex items-center justify-between gap-4 border px-4 py-3 text-left transition-colors ${
+                    on
+                      ? "border-blanco bg-alzado"
+                      : "border-filete hover:border-borde-vivo"
+                  }`}
+                >
+                  <span>
+                    <span className="block text-[0.875rem] font-semibold">
+                      {c.etiqueta}
+                    </span>
+                    {c.garantia && (
+                      <span className="block text-[0.6875rem] text-gris">
+                        Garantía {c.garantia}
+                      </span>
+                    )}
+                  </span>
+                  <span
+                    className={`display cifra whitespace-nowrap text-[1.5rem] ${
+                      p === null ? "text-gris" : ""
+                    }`}
+                  >
+                    {p !== null ? formatearPrecio(p) : HUECO_PRECIO}
+                  </span>
+                </button>
+              );
+            })}
           </div>
-          <Link
-            href="/reparar"
-            className="text-[0.8125rem] text-gris underline underline-offset-4 hover:text-blanco"
-          >
-            Ver las {reparaciones.length} reparaciones
-          </Link>
-        </div>
 
-        <div className="mt-6 flex flex-col gap-3">
-          {reparacion.calidades.map((c) => (
-            <div key={c.clave} className="border border-filete bg-celda">
-              <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-filete px-4 py-3 sm:px-5">
-                <span className="text-[0.9375rem] font-semibold">{c.etiqueta}</span>
-                {c.garantia && (
-                  <span className="rotulo">Garantía {c.garantia}</span>
-                )}
-              </div>
-
-              {/* Las dos sedes a la par también en móvil: son dos cifras
-                  cortas y compararlas es justo lo que se viene a hacer. */}
-              <div className="grid grid-cols-2 gap-px bg-filete">
-                {sedes.map((s) => {
-                  const p = precio(s.slug, c.clave);
-                  const href = enlace(s, c.clave);
-                  return (
-                    <div
-                      key={s.slug}
-                      className={`sede-${s.slug} flex flex-col gap-3 bg-celda px-4 py-4 sm:px-5`}
+          {/* las dos sedes, siempre las dos */}
+          <div className="mt-5 grid grid-cols-2 gap-px border border-filete bg-filete">
+            {sedes.map((s) => {
+              const p = precio(s.slug, calidad);
+              const href = enlace(s, calidad);
+              return (
+                <div
+                  key={s.slug}
+                  className={`sede-${s.slug} flex flex-col gap-3 bg-celda px-4 py-4`}
+                >
+                  <div>
+                    <p className="text-[0.5625rem] uppercase tracking-[0.2em] text-gris">
+                      {s.nombre}
+                      <span className={`marca-sede marca-sede-${s.slug} ml-1.5 text-blanco`}>
+                        ·
+                      </span>
+                    </p>
+                    <p
+                      className={`display cifra mt-1 text-[2rem] ${
+                        p === null ? "text-gris" : ""
+                      }`}
                     >
-                      <div>
-                        <p className="text-[0.5625rem] uppercase tracking-[0.2em] text-gris">
-                          {s.nombre}
-                          <span
-                            className={`marca-sede marca-sede-${s.slug} ml-1.5 text-blanco`}
-                          >
-                            · tu taller
-                          </span>
-                        </p>
-                        {p !== null ? (
-                          <p className="display cifra mt-1 text-[2.25rem]">
-                            {formatearPrecio(p)}
-                          </p>
-                        ) : (
-                          <p className="mt-1.5 text-[0.875rem] text-gris">A consultar</p>
-                        )}
-                      </div>
-                      {href && (
-                        <BotonWhatsapp
-                          href={href}
-                          variante="linea"
-                          etiqueta={`sobre ${c.etiqueta} en ${s.nombre}`}
-                        >
-                          WhatsApp
-                        </BotonWhatsapp>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
+                      {p !== null ? formatearPrecio(p) : HUECO_PRECIO}
+                    </p>
+                  </div>
+                  {href && (
+                    <BotonWhatsapp
+                      href={href}
+                      variante="linea"
+                      etiqueta={`sobre ${reparacion.nombre} en ${s.nombre}`}
+                    >
+                      WhatsApp
+                    </BotonWhatsapp>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="mt-5 flex flex-wrap items-baseline justify-between gap-3 border-t border-filete pt-4">
+            <p className="text-[0.6875rem] text-gris">
+              Precio para {modelo.nombre}, IVA incluido.
+            </p>
+            <Link
+              href={`/reparar/${reparacion.slug}`}
+              className="rotulo !text-blanco border-b border-borde-vivo pb-0.5 hover:border-blanco"
+            >
+              Tarifa por modelo
+            </Link>
+          </div>
+
+          <p className="mt-3 font-mono text-[0.625rem] text-gris">
+            /reparar/{reparacion.slug}
+          </p>
         </div>
       </div>
     </>
