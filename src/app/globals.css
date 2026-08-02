@@ -59,6 +59,10 @@
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     text-wrap: pretty;
+    /* Red de seguridad: en móvil un solo elemento que se pase de ancho hace
+       que la página entera se pueda arrastrar en horizontal, y eso se nota
+       muchísimo. Lo que tenga que desbordar, que lo haga en su contenedor. */
+    overflow-x: hidden;
   }
 
   /* La display es condensada y solo tiene mayúsculas: vale para titulares
@@ -166,11 +170,17 @@
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    height: clamp(20rem, 52vw, 38rem);
+    /* En móvil manda la altura de la pantalla, no el ancho: un aparato de
+       340 de alto por 150 de ancho se sale por arriba antes que por los lados. */
+    height: clamp(17rem, 58svh, 38rem);
   }
 
   .despiece-zoom {
-    width: min(58%, 15rem);
+    /* Se dimensiona por ALTO y el ancho sale de la proporción. Al revés —que
+       es como estaba— la silueta pedía 408 px de alto dentro de un marco de
+       320 y se cortaba en cuanto la pantalla era estrecha. */
+    height: 88%;
+    width: auto;
     aspect-ratio: 150 / 340;
     transform-style: preserve-3d;
     transition: transform .8s cubic-bezier(.4,.02,.2,1);

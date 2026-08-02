@@ -13,7 +13,11 @@
  */
 
 import { useEffect, useId, useState } from "react";
-import { guardarSedePreferida, leerSedePreferida } from "@/lib/sede-cliente";
+import {
+  EVENTO_SEDE,
+  guardarSedePreferida,
+  leerSedePreferida,
+} from "@/lib/sede-cliente";
 import type { SedeSlug } from "@/lib/tipos";
 
 type Props = {
@@ -30,11 +34,16 @@ export function SelectorSede({ sedes, variante = "compacto" }: Props) {
 
   useEffect(() => {
     setSede(leerSedePreferida());
+
+    // Puede haber otro selector en la misma página —cabecera y tarifario—, y
+    // sin esto uno se quedaría marcando la sede anterior al pulsar el otro.
+    const alCambiar = (e: Event) => setSede((e as CustomEvent<SedeSlug>).detail);
+    document.addEventListener(EVENTO_SEDE, alCambiar);
+    return () => document.removeEventListener(EVENTO_SEDE, alCambiar);
   }, []);
 
   function elegir(nueva: SedeSlug) {
-    setSede(nueva);
-    guardarSedePreferida(nueva);
+    guardarSedePreferida(nueva); // avisa a los demás selectores y al CSS
   }
 
   const ancho = variante === "ancho";

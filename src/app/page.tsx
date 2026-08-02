@@ -71,6 +71,17 @@ export default function Inicio() {
     }
   }
 
+  /* Con qué modelo arranca el explorador.
+     El más nuevo que tenga precio para la primera reparación; si ninguno lo
+     tiene, el más nuevo a secas. Sin esto arrancaba en el iPhone 16 Pro Max,
+     que todavía no tiene precio, y lo primero que veía un visitante eran seis
+     «a consultar» en lugar del tarifario funcionando. */
+  const primeraRep = reparaciones[0]?.slug ?? "";
+  const modeloInicial =
+    modelos.find((m) => publicados[`${m.slug}--${primeraRep}`])?.slug ??
+    modelos[0]?.slug ??
+    "";
+
   const conPrecio = reparaciones.filter((r) => tienePrecioPublicado(r.slug)).length;
   const otraMarca = sedes[0] ? enlaceOtraMarca(sedes[0], "dispositivo") : null;
   const vender = sedes[0] ? enlaceOtraMarca(sedes[0], "iPhone") : null;
@@ -125,6 +136,7 @@ export default function Inicio() {
             }))}
             publicados={publicados}
             plantillas={plantillasReparacion}
+            modeloInicial={modeloInicial}
           />
         </div>
 
@@ -198,7 +210,7 @@ export default function Inicio() {
 
           <div
             data-revelar
-            className="flex aspect-4/5 items-end border border-borde-vivo bg-[repeating-linear-gradient(135deg,#050505_0_9px,#0c0e10_9px_18px)] p-5"
+            className="flex aspect-[4/5] items-end border border-borde-vivo bg-[repeating-linear-gradient(135deg,#050505_0_9px,#0c0e10_9px_18px)] p-5"
           >
             <span className="font-mono text-[0.75rem] text-gris">
               [FOTO: iPhone sobre la bandeja de tasación]
@@ -225,13 +237,13 @@ export default function Inicio() {
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             <div
               data-revelar
-              className="flex min-h-[26rem] items-end border border-borde-vivo bg-[repeating-linear-gradient(135deg,#050505_0_9px,#0c0e10_9px_18px)] p-5 md:col-span-2"
+              className="flex min-h-[15rem] md:min-h-[26rem] items-end border border-borde-vivo bg-[repeating-linear-gradient(135deg,#050505_0_9px,#0c0e10_9px_18px)] p-5 md:col-span-2"
             >
               <span className="font-mono text-[0.75rem] text-gris">
                 [FOTO: banco de trabajo]
               </span>
             </div>
-            <div data-revelar className="grid min-h-[26rem] gap-4">
+            <div data-revelar className="grid min-h-[15rem] md:min-h-[26rem] gap-4">
               {["[FOTO: detalle de reparación]", "[FOTO: fachada del taller]"].map((f) => (
                 <div
                   key={f}
