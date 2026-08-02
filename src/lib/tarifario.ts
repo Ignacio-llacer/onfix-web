@@ -161,13 +161,19 @@ export function etiquetaCorta(calidad: Calidad): string {
   return { original: "Original", premium: "Premium", economica: "Económica" }[calidad];
 }
 
-/** «12 meses» / «1 año», para la letra pequeña junto al precio. */
-export function textoGarantia(calidad: Calidad): string | null {
+/** «1 año» / «6 meses». Para cuando la etiqueta ya dice «Garantía». */
+export function garantiaCorta(calidad: Calidad): string | null {
   const meses = garantiaMeses(calidad);
   if (meses === null) return null;
-  if (meses === 12) return "1 año de garantía";
-  if (meses % 12 === 0) return `${meses / 12} años de garantía`;
-  return `${meses} meses de garantía`;
+  if (meses === 12) return "1 año";
+  if (meses % 12 === 0) return `${meses / 12} años`;
+  return `${meses} meses`;
+}
+
+/** «1 año de garantía». Para cuando va suelto en una frase. */
+export function textoGarantia(calidad: Calidad): string | null {
+  const corta = garantiaCorta(calidad);
+  return corta ? `${corta} de garantía` : null;
 }
 
 // ------------------------------------------------------------- formateo

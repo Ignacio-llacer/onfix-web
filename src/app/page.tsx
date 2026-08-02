@@ -10,6 +10,7 @@ import { horarioAgrupado, interpretarHorario } from "@/lib/horario";
 import {
   calidadesAplicables,
   etiquetaCalidad,
+  garantiaCorta,
   getTarifa,
   modelos,
   precioDesde,
@@ -53,7 +54,7 @@ export default function Inicio() {
     calidades: calidadesAplicables(r).map((clave) => ({
       clave,
       etiqueta: etiquetaCalidad(clave),
-      garantia: textoGarantia(clave),
+      garantia: garantiaCorta(clave),
     })),
     desde: {
       madrid: precioDesde(r.slug, "madrid"),

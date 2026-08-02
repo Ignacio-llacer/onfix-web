@@ -18,7 +18,7 @@
  * que es lo que el componente tiene que comunicar.
  */
 
-import { getVista, type Capa, type Forma } from "./piezas";
+import { focoDe, getVista, type Capa, type Forma } from "./piezas";
 
 const ORDEN: Record<Capa, number> = { dorso: 0, interior: 1, frente: 2 };
 
@@ -46,6 +46,7 @@ function Resalte({ formas }: { formas: Forma[] }) {
 
 export function Despiece({ reparacion }: { reparacion: string | null }) {
   const vista = getVista(reparacion);
+  const foco = focoDe(vista);
 
   const capa = (nombre: Capa) => {
     const alFrente = nombre === vista.capa;
@@ -66,7 +67,20 @@ export function Despiece({ reparacion }: { reparacion: string | null }) {
     <div className="despiece-marco">
       <div
         className="despiece-zoom"
-        style={{ transform: `scale(${vista.zoom})` }}
+        style={{
+          /**
+           * Acerca la vista Y lleva la pieza señalada al centro del visor.
+           *
+           * El desplazamiento va primero —en CSS se aplica de derecha a
+           * izquierda— así que la pieza queda en el centro y luego se escala
+           * todo alrededor.
+           *
+           * Anclar el origen en la pieza no bastaba: eso la deja donde estaba,
+           * y las piezas interesantes están en los bordes. La cámara acababa
+           * cortada por arriba.
+           */
+          transform: `scale(${vista.zoom}) translate(${50 - foco.x}%, ${50 - foco.y}%)`,
+        }}
       >
         <div className="despiece-orbita">
           {/* ------------------------------------------------------- trasera */}

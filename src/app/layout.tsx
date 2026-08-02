@@ -58,7 +58,16 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" className={`${sans.variable} ${display.variable}`}>
+    /* El script del <head> añade data-js y data-sede al <html> antes de que
+       React hidrate, así que los atributos del servidor y los del cliente no
+       coinciden y React lo avisa. Es el precio de aplicar la preferencia antes
+       de pintar, y esta es la forma prevista de silenciarlo: afecta solo a los
+       atributos de este elemento, no al contenido de la página. */
+    <html
+      lang="es"
+      className={`${sans.variable} ${display.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         {/* Antes de pintar: aplica la sede preferida —para que quien prefiera
             Granada no vea un instante con Madrid resaltado— y marca que hay

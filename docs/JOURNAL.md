@@ -155,6 +155,16 @@ Documento vivo: se actualiza a demanda. **Reconstruido el 25/07/2026** a partir 
 
 ## 6. Registro
 
+**02/08/2026 — verificar es mirar la página, no leer el HTML**
+
+Ignacio lo pide expresamente después de que se colaran varios fallos dados por verificados. Todos eran invisibles leyendo el código y evidentes en pantalla: la home en blanco al navegar, las tres columnas del tarifario a alturas distintas, «Pantalla» duplicado en el índice, el explorador arrancando en un modelo sin precio, y el zoom del despiece dejando la pieza fuera de cuadro.
+
+**Norma:** antes de dar por bueno un cambio visual, renderizar y mirar. A 390 px y a ancho de escritorio, porque los fallos de una anchura no se ven en la otra, y capturando también los estados que dependen de interacción.
+
+Se monta Playwright **en el directorio temporal, nunca como dependencia del proyecto**, con un script que captura el visor en cada una de las 15 reparaciones, las páginas completas en las dos anchuras, y el caso de navegar sin refrescar. Además mide el `scrollWidth` (para cazar desbordes horizontales), el porcentaje del aparato que queda dentro del visor, y recoge la consola.
+
+Con eso salieron dos fallos más que no había visto: un **error de hidratación** —el script del `<head>` añade atributos al `<html>` antes de que React hidrate— y un texto duplicado, «Garantía 1 año de garantía».
+
 **29/07/2026 — dirección visual: segundo intento, prototipo aparte**
 
 Tras el rechazo de la primera dirección, Ignacio pasa referencias —holguinconsulting.com, obsidianintelligence.ai, atonwebsites.com, racescout.ai— y un brief: animada e interactiva, un esquema del iPhone que **gire a la trasera** cuando la reparación es de detrás y **haga zoom a las lentes** cuando es de las lentes, texto que haga *pop*, **menos tablas**. Una sola regla dura: **paleta de negros, blancos y grises**. Sin tipografía ni paleta impuestas más allá de eso.
