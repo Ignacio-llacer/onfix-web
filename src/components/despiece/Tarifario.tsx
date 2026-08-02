@@ -218,12 +218,16 @@ export function Tarifario({
         </div>
       </div>
 
-      {/* ================================== índice · despiece · ficha */}
-      <div className="grid gap-5 border-t border-filete pt-6 lg:grid-cols-[minmax(10rem,13rem)_minmax(0,1.15fr)_minmax(20rem,0.95fr)]">
+      {/* ================================== índice · despiece · ficha
+          En escritorio las tres columnas comparten una altura fija, atada a la
+          del navegador: si no, la fila crecía hasta el índice —que es la más
+          alta— y el visor y la ficha quedaban con un hueco muerto debajo. Lo
+          que no cabe desborda dentro de su columna, no estirando la fila. */}
+      <div className="grid gap-5 border-t border-filete pt-6 lg:h-[clamp(32rem,calc(100svh-8rem),44rem)] lg:grid-cols-[minmax(10rem,13rem)_minmax(0,1.15fr)_minmax(20rem,0.95fr)]">
         {/* índice: solo en escritorio */}
-        <div className="hidden flex-col gap-3.5 lg:flex">
-          <span className="rotulo">Elige la reparación</span>
-          <div className="flex flex-col gap-4">
+        <div className="hidden min-h-0 flex-col gap-3.5 lg:flex">
+          <span className="rotulo shrink-0">Elige la reparación</span>
+          <div className="scroll-fino flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto pr-2">
             {categorias.map((cat) => (
               <div key={cat.nombre} className="flex flex-col gap-1.5">
                 <div className="border-b border-filete pb-1 text-[0.5625rem] uppercase tracking-[0.28em] text-gris">
@@ -258,20 +262,22 @@ export function Tarifario({
           </div>
         </div>
 
-        {/* visor */}
-        <div className="border border-filete bg-[radial-gradient(120%_90%_at_50%_0%,#0d0f12_0%,#000_68%)] px-4 pb-4 pt-4 sm:px-5">
-          <div className="flex items-baseline justify-between gap-4">
+        {/* visor: el rótulo arriba fijo y el aparato ocupando el resto */}
+        <div className="flex min-h-0 flex-col border border-filete bg-[radial-gradient(120%_90%_at_50%_0%,#0d0f12_0%,#000_68%)] px-4 pb-4 pt-4 sm:px-5">
+          <div className="flex shrink-0 items-baseline justify-between gap-4">
             <span className="rotulo">Despiece</span>
             <span className="rotulo text-right" aria-live="polite">
               {vista.nota}
             </span>
           </div>
-          <Despiece reparacion={reparacion.slug} />
+          <div className="min-h-0 flex-1">
+            <Despiece reparacion={reparacion.slug} />
+          </div>
         </div>
 
         {/* ------------------------------------------------------- la ficha */}
         <div
-          className="flex flex-col border border-filete bg-celda p-5 sm:p-6"
+          className="scroll-fino flex min-h-0 flex-col overflow-y-auto border border-filete bg-celda p-5 sm:p-6"
           aria-live="polite"
         >
           <div className="flex items-baseline justify-between gap-4">

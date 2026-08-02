@@ -163,6 +163,17 @@
   /* ----------------------------------------------------------- despiece
      El aparato son tres siluetas apiladas en 3D. Todo el movimiento es CSS:
      no hay librería 3D ni secuencia de imágenes. */
+  /* Barra de desplazamiento discreta: la del sistema es un bloque claro que
+     en una interfaz negra canta muchísimo. */
+  .scroll-fino {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-borde) transparent;
+  }
+  .scroll-fino::-webkit-scrollbar { width: 6px; height: 6px; }
+  .scroll-fino::-webkit-scrollbar-track { background: transparent; }
+  .scroll-fino::-webkit-scrollbar-thumb { background: var(--color-borde); }
+  .scroll-fino:hover::-webkit-scrollbar-thumb { background: var(--color-borde-vivo); }
+
   .despiece-marco {
     perspective: 1700px;
     perspective-origin: 50% 44%;
@@ -173,6 +184,12 @@
     /* En móvil manda la altura de la pantalla, no el ancho: un aparato de
        340 de alto por 150 de ancho se sale por arriba antes que por los lados. */
     height: clamp(17rem, 58svh, 38rem);
+  }
+
+  /* En escritorio la columna ya tiene altura fija, así que el aparato la
+     ocupa entera y queda alineado con el índice y la ficha. */
+  @media (min-width: 64rem) {
+    .despiece-marco { height: 100%; }
   }
 
   .despiece-zoom {
