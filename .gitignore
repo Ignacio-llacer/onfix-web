@@ -34,3 +34,7 @@ Thumbs.db
 
 # Exportaciones de diseño: son referencia visual, no código del proyecto.
 *.zip
+
+# Lo regenera Next en cada arranque, apuntando a .next/dev o a .next segun
+# sea `dev` o `build`, asi que se marcaba como modificado sin parar.
+next-env.d.ts
