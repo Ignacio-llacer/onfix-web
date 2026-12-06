@@ -13,9 +13,9 @@ import type { Sede } from "@/lib/tipos";
 import { enlaceOtraMarca } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
-  title: "Contacto: talleres de Madrid y Granada",
+  title: "Contacto: taller de reparación de iPhone en Granada",
   description:
-    "Dirección, horario y WhatsApp de los talleres de OnFix en Madrid y en Granada. " +
+    "Dirección, horario y WhatsApp del taller de OnFix en Granada. " +
     "Sin cita previa y con diagnóstico gratuito.",
   alternates: { canonical: "/contacto" },
 };
@@ -126,9 +126,9 @@ function FichaSede({ sede }: { sede: Sede }) {
         </div>
       )}
 
-      {/* Datos estructurados por sede. Son dos negocios con dirección, teléfono
-          y horario distintos, así que van dos LocalBusiness y no uno. Es lo que
-          Google necesita para el SEO local de cada ciudad. */}
+      {/* Datos estructurados por sede: un LocalBusiness por taller, con su
+          dirección, teléfono y horario. Es lo que Google necesita para el SEO
+          local. Hoy solo hay uno, el de Granada. */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -171,17 +171,21 @@ export default function Contacto() {
       />
 
       <div className="contenedor py-12 md:py-16">
-        <div className="grid gap-6 md:grid-cols-2 md:gap-8">
+        <div
+          className={`grid gap-6 md:gap-8 ${
+            sedes.length > 1 ? "md:grid-cols-2" : "max-w-2xl"
+          }`}
+        >
           {sedes.map((sede) => (
             <FichaSede key={sede.slug} sede={sede} />
           ))}
         </div>
 
-        {/* Los horarios de los dos talleres no coinciden, y eso se dice en
-            lugar de dejar que alguien se plante en la puerta un sábado. */}
-        {algunFinDeSemana && (
+        {/* Si hay más de un taller, los horarios no coinciden, y eso se dice
+            en lugar de dejar que alguien se plante en la puerta un sábado. */}
+        {sedes.length > 1 && algunFinDeSemana && (
           <p className="prosa mt-8 rounded-md border border-filete bg-alzado px-5 py-4 text-[0.9375rem] leading-relaxed text-gris">
-            Los dos talleres no abren lo mismo: fíjate en el horario de tu ciudad
+            Los talleres no abren lo mismo: fíjate en el horario de tu ciudad
             antes de venir, sobre todo el fin de semana.
           </p>
         )}

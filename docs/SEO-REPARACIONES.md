@@ -14,7 +14,7 @@ Cada bloque alimenta una página `/reparar/[slug]`.
 Cambiar pantalla de iPhone: precio por modelo
 
 **Meta description** (154 car.)  
-Precio exacto del cambio de pantalla de iPhone según modelo y calidad de repuesto: original, compatible premium o económica. Talleres en Madrid y Granada.
+Precio exacto del cambio de pantalla de iPhone según modelo y calidad de repuesto: original, compatible premium o económica. Taller en Granada.
 
 **H1**  
 Cambiar la pantalla de tu iPhone
@@ -30,7 +30,7 @@ Tres calidades de repuesto y un precio distinto para cada una: eliges tú. En la
 Laminado de pantalla de iPhone: cambiar el cristal
 
 **Meta description** (150 car.)  
-Si el OLED funciona y solo está roto el cristal, lo sustituimos conservando tu pantalla original. Más barato que un cambio completo. Madrid y Granada.
+Si el OLED funciona y solo está roto el cristal, lo sustituimos conservando tu pantalla original. Más barato que un cambio completo. En Granada.
 
 **H1**  
 Cambiar solo el cristal: laminado de pantalla
@@ -46,7 +46,7 @@ Reutilizamos tu panel original y cambiamos únicamente el cristal roto: conserva
 Cambiar batería de iPhone: precio por modelo
 
 **Meta description** (149 car.)  
-Cambio de batería de iPhone con precio cerrado por modelo. Batería original o compatible premium, con garantía, en unos 30 minutos. Madrid y Granada.
+Cambio de batería de iPhone con precio cerrado por modelo. Batería original o compatible premium, con garantía, en unos 30 minutos. En Granada.
 
 **H1**  
 Cambiar la batería de tu iPhone
@@ -62,7 +62,7 @@ Si tu iPhone no llega al final del día o se apaga de golpe con el frío, la bat
 Cambiar la tapa trasera de un iPhone roto
 
 **Meta description** (138 car.)  
-Sustitución del cristal trasero de tu iPhone con precio cerrado por modelo y repuesto original o compatible. Talleres en Madrid y Granada.
+Sustitución del cristal trasero de tu iPhone con precio cerrado por modelo y repuesto original o compatible. Taller en Granada.
 
 **H1**  
 Cambiar la tapa trasera de tu iPhone
@@ -78,7 +78,7 @@ El cristal de atrás roto no impide usar el móvil, pero deja pasar polvo y hume
 Cambiar el chasis o la carcasa de un iPhone
 
 **Meta description** (135 car.)  
-Cambio de chasis completo de iPhone: trasladamos todos los componentes a una carcasa nueva. Presupuesto por modelo en Madrid y Granada.
+Cambio de chasis completo de iPhone: trasladamos todos los componentes a una carcasa nueva. Presupuesto por modelo en Granada.
 
 **H1**  
 Cambiar el chasis de tu iPhone
@@ -94,7 +94,7 @@ Para iPhones doblados, con el marco abierto o con golpes que impiden cerrar bien
 Reparar la cámara trasera de un iPhone
 
 **Meta description** (147 car.)  
-Fotos borrosas, cámara que no enfoca o pantalla en negro al abrirla: cambio del módulo de cámara principal con precio por modelo. Madrid y Granada.
+Fotos borrosas, cámara que no enfoca o pantalla en negro al abrirla: cambio del módulo de cámara principal con precio por modelo. En Granada.
 
 **H1**  
 Reparar la cámara principal de tu iPhone
@@ -110,7 +110,7 @@ Si la cámara vibra, no enfoca o se queda en negro, casi siempre es el módulo y
 Cambiar el gran angular o teleobjetivo del iPhone
 
 **Meta description** (145 car.)  
-Cambio del módulo de gran angular o teleobjetivo en iPhone con doble o triple cámara. Precio por modelo en nuestros talleres de Madrid y Granada.
+Cambio del módulo de gran angular o teleobjetivo en iPhone con doble o triple cámara. Precio por modelo en nuestro taller de Granada.
 
 **H1**  
 Cambiar el gran angular o el teleobjetivo
@@ -126,7 +126,7 @@ Cuando falla solo una de las lentes —el zoom o el gran angular— el resto sig
 Reparar la cámara frontal de un iPhone
 
 **Meta description** (138 car.)  
-Cambio de la cámara frontal de tu iPhone con precio por modelo. Comprobamos antes si el sensor de Face ID está afectado. Madrid y Granada.
+Cambio de la cámara frontal de tu iPhone con precio por modelo. Comprobamos antes si el sensor de Face ID está afectado. En Granada.
 
 **H1**  
 Reparar la cámara frontal de tu iPhone
@@ -142,7 +142,7 @@ En muchos modelos la cámara frontal comparte cable con el sensor de Face ID. Lo
 Cambiar el cristal de la cámara de un iPhone
 
 **Meta description** (138 car.)  
-Si solo está roto el cristal que protege la cámara, se cambia sin tocar el módulo: es la reparación más rápida y barata. Madrid y Granada.
+Si solo está roto el cristal que protege la cámara, se cambia sin tocar el módulo: es la reparación más rápida y barata. En Granada.
 
 **H1**  
 Cambiar el cristal de la lente de la cámara
@@ -158,7 +158,7 @@ El cristal protector roto llena las fotos de reflejos y halos aunque la cámara 
 Cambiar el puerto de carga de un iPhone
 
 **Meta description** (140 car.)  
-Tu iPhone no carga o solo carga en cierta posición: cambio del conector de carga con precio por modelo, Lightning y USB-C. Madrid y Granada.
+Tu iPhone no carga o solo carga en cierta posición: cambio del conector de carga con precio por modelo, Lightning y USB-C. En Granada.
 
 **H1**  
 Cambiar el puerto de carga de tu iPhone
@@ -174,7 +174,7 @@ Si el cable baila, carga a ratos o hay que sujetarlo con la mano, suele ser el c
 Reparar el altavoz de un iPhone sin sonido
 
 **Meta description** (136 car.)  
-Sin sonido, con ruido o con la música ahogada: cambio del altavoz inferior de tu iPhone con precio cerrado por modelo. Madrid y Granada.
+Sin sonido, con ruido o con la música ahogada: cambio del altavoz inferior de tu iPhone con precio cerrado por modelo. En Granada.
 
 **H1**  
 Reparar el altavoz de tu iPhone
@@ -190,7 +190,7 @@ Antes de cambiar nada revisamos si es el altavoz o solo suciedad acumulada en la
 Reparar el auricular de llamada de un iPhone
 
 **Meta description** (128 car.)  
-No oyes al hablar por teléfono o el sonido llega ahogado: cambio del altavoz de llamada con precio por modelo. Madrid y Granada.
+No oyes al hablar por teléfono o el sonido llega ahogado: cambio del altavoz de llamada con precio por modelo. En Granada.
 
 **H1**  
 Reparar el auricular de llamada
@@ -206,7 +206,7 @@ Si te oyen bien pero tú no oyes nada en las llamadas, el problema está en el a
 Reparar los botones de un iPhone
 
 **Meta description** (128 car.)  
-Botón de encendido, volumen o silencio que no responde o se queda hundido: reparación con precio por modelo en Madrid y Granada.
+Botón de encendido, volumen o silencio que no responde o se queda hundido: reparación con precio por modelo en Granada.
 
 **H1**  
 Reparar los botones de tu iPhone
@@ -222,7 +222,7 @@ Botones hundidos, duros o que no hacen contacto. Se sustituye el flex completo, 
 Reparar la vibración de un iPhone: Taptic Engine
 
 **Meta description** (134 car.)  
-Tu iPhone no vibra o suena a matraca al hacerlo: cambio del Taptic Engine con precio cerrado por modelo. Talleres en Madrid y Granada.
+Tu iPhone no vibra o suena a matraca al hacerlo: cambio del Taptic Engine con precio cerrado por modelo. Taller en Granada.
 
 **H1**  
 Reparar la vibración de tu iPhone
@@ -238,7 +238,7 @@ Cuando el iPhone deja de vibrar o vibra con un ruido metálico, la pieza respons
 Cambiar la bandeja SIM de un iPhone
 
 **Meta description** (120 car.)  
-Bandeja de la tarjeta SIM perdida, doblada o rota: la sustituimos en el momento y por muy poco dinero. Madrid y Granada.
+Bandeja de la tarjeta SIM perdida, doblada o rota: la sustituimos en el momento y por muy poco dinero. En Granada.
 
 **H1**  
 Cambiar la bandeja SIM de tu iPhone
@@ -250,14 +250,9 @@ La reparación más rápida del taller: bandeja nueva, comprobamos que la SIM ha
 
 ## Lo que estos textos no resuelven
 
-Estas quince páginas atacan la intención de **reparación**, no la intención **local**. Una misma página no va a competir bien por «reparar pantalla iPhone Madrid» y por «reparar pantalla iPhone Granada» a la vez: Google necesita una señal clara por ciudad, y aquí las dos aparecen juntas en la meta description.
+Con una sola sede (Granada, desde noviembre de 2026) el problema de las dos ciudades compitiendo en la misma página desaparece: cada descripción ya lleva «Granada» como señal local.
 
-Para el SEO local hay dos caminos, y siguen abiertos en el sitemap:
-
-1. **Páginas por sede** (`/madrid`, `/granada`) que enlacen a las reparaciones. Es la opción fuerte.
-2. **Artículos de blog con intención local** («Dónde reparar tu iPhone en Granada»). Más lento, pero más natural de mantener.
-
-Mi recomendación es la primera para las dos ciudades donde hay taller, y dejar el blog para las variantes de cola larga.
+Lo que queda abierto es reforzar la intención **local** con artículos de blog («Dónde reparar tu iPhone en Granada») y con la ficha de Google Maps del taller. Una página `/granada` aparte ya no aporta nada: toda la web es Granada.
 
 ## Pendiente de revisar con el taller
 

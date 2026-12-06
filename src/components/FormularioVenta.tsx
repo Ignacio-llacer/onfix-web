@@ -126,21 +126,21 @@ export function FormularioVenta({
       <div aria-live="polite" className="mt-8">
         {!listo ? (
           <p className="text-[0.9375rem] text-gris">
-            Elige el modelo y el estado y te damos el número del taller que
-            prefieras, con los datos ya escritos en el mensaje.
+            Elige el modelo y el estado y te sale el botón de WhatsApp, con los
+            datos ya escritos en el mensaje.
           </p>
         ) : (
           <>
             <p className="text-[0.9375rem] text-gris">
-              Escribe al taller que te venga mejor. Te contestamos con el precio
-              que te podemos dar y, si te encaja, lo cerramos allí mismo.
+              Escríbenos. Te contestamos con el precio que te podemos dar y, si
+              te encaja, lo cerramos en el taller.
             </p>
             <div className="mt-4 flex flex-col gap-3 sm:flex-row">
               {sedes.map((sede) => {
                 const href = enlace(sede);
                 return href ? (
                   <BotonWhatsapp key={sede.slug} href={href} etiqueta={`al taller de ${sede.nombre}`}>
-                    {sede.nombre}
+                    {sedes.length > 1 ? sede.nombre : "Escribir por WhatsApp"}
                   </BotonWhatsapp>
                 ) : null;
               })}

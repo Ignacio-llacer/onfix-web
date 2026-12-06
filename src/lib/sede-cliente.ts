@@ -56,6 +56,11 @@ export function guardarSedePreferida(sede: SedeSlug): void {
  *
  * Es deliberadamente mínimo y no puede fallar de forma ruidosa.
  */
-export const SCRIPT_INICIAL =
-  `document.documentElement.dataset.js="1";` +
-  `try{var m=document.cookie.match(/(?:^|; )${COOKIE_SEDE}=(madrid|granada)/);if(m){document.documentElement.dataset.sede=m[1]}}catch(e){}`;
+export const SCRIPT_JS = `document.documentElement.dataset.js="1";`;
+
+/**
+ * La parte que aplica la sede preferida. Solo se inyecta si hay más de una
+ * sede activa: con una sola no hay nada que resaltar, y una cookie que quedara
+ * de antes marcaría «tu taller» sin que nadie lo haya elegido.
+ */
+export const SCRIPT_SEDE = `try{var m=document.cookie.match(/(?:^|; )${COOKIE_SEDE}=(madrid|granada)/);if(m){document.documentElement.dataset.sede=m[1]}}catch(e){}`;

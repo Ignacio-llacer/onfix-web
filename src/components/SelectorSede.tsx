@@ -3,9 +3,12 @@
 /**
  * Selector de taller.
  *
- * No oculta precios: el HTML lleva siempre las dos sedes. Esto solo marca cuál
- * es «tu taller», para que la columna que te interesa salte a la vista y el
- * botón de WhatsApp principal sea el de ese número.
+ * No oculta precios: el HTML lleva siempre todas las sedes activas. Esto solo
+ * marca cuál es «tu taller», para que la columna que te interesa salte a la
+ * vista y el botón de WhatsApp principal sea el de ese número.
+ *
+ * Con una sola sede activa —hoy, solo Granada— no se pinta: no hay nada que
+ * elegir, y así tampoco se escribe nunca la cookie.
  *
  * Son radios de verdad dentro de un fieldset con su leyenda, no divs con
  * onClick: así funciona con teclado y un lector de pantalla lo anuncia como el
@@ -41,6 +44,8 @@ export function SelectorSede({ sedes, variante = "compacto" }: Props) {
     document.addEventListener(EVENTO_SEDE, alCambiar);
     return () => document.removeEventListener(EVENTO_SEDE, alCambiar);
   }, []);
+
+  if (sedes.length < 2) return null;
 
   function elegir(nueva: SedeSlug) {
     guardarSedePreferida(nueva); // avisa a los demás selectores y al CSS

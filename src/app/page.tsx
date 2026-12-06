@@ -56,9 +56,10 @@ export default function Inicio() {
       etiqueta: etiquetaCalidad(clave),
       garantia: garantiaCorta(clave),
     })),
+    // Solo las sedes activas: una inactiva se queda en null y no viaja precio.
     desde: {
-      madrid: precioDesde(r.slug, "madrid"),
-      granada: precioDesde(r.slug, "granada"),
+      madrid: sedes.some((s) => s.slug === "madrid") ? precioDesde(r.slug, "madrid") : null,
+      granada: sedes.some((s) => s.slug === "granada") ? precioDesde(r.slug, "granada") : null,
     },
   }));
 
@@ -71,7 +72,7 @@ export default function Inicio() {
       if (!t) continue;
       const fila: Publicados[string] = { madrid: {}, granada: {} };
       let hay = false;
-      for (const sede of ["madrid", "granada"] as SedeSlug[]) {
+      for (const sede of sedes.map((s) => s.slug as SedeSlug)) {
         if (!t.publicable[sede]) continue;
         for (const c of CALIDADES) {
           const p = t.precios[sede][c];
@@ -120,9 +121,8 @@ export default function Inicio() {
         </h1>
 
         <p data-revelar className="prosa mt-6 text-[1.0625rem] leading-relaxed text-gris">
-          Dos talleres propios, Madrid y Granada. Eliges reparación, modelo y
-          calidad de repuesto, y ves lo que cuesta antes de escribirnos. Los
-          precios de las dos sedes, siempre a la vista.
+          Taller propio en Granada. Eliges reparación, modelo y calidad de
+          repuesto, y ves lo que cuesta antes de escribirnos.
         </p>
 
         <div data-revelar className="mt-8 flex flex-wrap items-center gap-4">
@@ -241,9 +241,8 @@ export default function Inicio() {
               El taller
             </h2>
             <p className="max-w-[44ch] text-[0.875rem] leading-relaxed text-gris">
-              Banco propio en Madrid y en Granada: la reparación se hace donde
-              dejas el móvil, sin intermediarios ni envíos a un laboratorio
-              central.{" "}
+              Banco propio en Granada: la reparación se hace donde dejas el
+              móvil, sin intermediarios ni envíos a un laboratorio central.{" "}
               <Marcador>maquinaria real del taller</Marcador>
             </p>
           </div>
@@ -269,7 +268,11 @@ export default function Inicio() {
             </div>
           </div>
 
-          <div className="mt-10 grid gap-8 border-t border-filete pt-8 sm:grid-cols-2">
+          <div
+            className={`mt-10 grid gap-8 border-t border-filete pt-8 ${
+              sedes.length > 1 ? "sm:grid-cols-2" : ""
+            }`}
+          >
             {sedes.map((sede) => {
               const bloques = horarioAgrupado(interpretarHorario(sede.horario));
               return (
@@ -307,8 +310,8 @@ export default function Inicio() {
           </h2>
           <div className="mt-8 grid gap-10 md:grid-cols-2">
             <p className="leading-relaxed text-gris">
-              Técnicos propios en las dos sedes. La reparación la hace quien te
-              atiende, y se prueba delante de ti antes de entregártela.
+              Técnicos propios. La reparación la hace quien te atiende, y se
+              prueba delante de ti antes de entregártela.
             </p>
             <p className="leading-relaxed">
               <span className="text-gris">
@@ -342,7 +345,7 @@ export default function Inicio() {
                   href={href}
                   etiqueta={`al taller de ${sede.nombre}`}
                 >
-                  {sede.nombre}
+                  {sedes.length > 1 ? sede.nombre : "Escríbenos por WhatsApp"}
                 </BotonWhatsapp>
               ) : null;
             })}

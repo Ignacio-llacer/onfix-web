@@ -28,7 +28,7 @@ export type Articulo = {
   /** ISO, para <time datetime> y para el sitemap. */
   fechaIso: string;
   resumen: string | null;
-  /** `madrid` / `granada` si el artículo va a intención local. */
+  /** `granada` si el artículo va a intención local. */
   sede: string | null;
   /** Slug de reparación con la que enlazar, si aplica. */
   reparacion: string | null;

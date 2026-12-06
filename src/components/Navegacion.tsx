@@ -152,14 +152,17 @@ export function Navegacion({
           </ul>
 
           {/* El selector de sede en móvil vive aquí, donde hay espacio para
-              que las dos opciones se toquen con el pulgar. */}
-          <div className="contenedor border-t border-filete py-5">
-            <SelectorSede sedes={sedes} variante="ancho" />
-            <p className="mt-2.5 text-[0.8125rem] leading-relaxed text-gris">
-              Los precios de los dos talleres se muestran siempre. Esto solo
-              marca cuál es el tuyo.
-            </p>
-          </div>
+              que las opciones se toquen con el pulgar. Con una sola sede
+              activa no hay nada que elegir y no se pinta. */}
+          {sedes.length > 1 && (
+            <div className="contenedor border-t border-filete py-5">
+              <SelectorSede sedes={sedes} variante="ancho" />
+              <p className="mt-2.5 text-[0.8125rem] leading-relaxed text-gris">
+                Los precios de todos los talleres se muestran siempre. Esto solo
+                marca cuál es el tuyo.
+              </p>
+            </div>
+          )}
         </nav>
       )}
     </>

@@ -61,6 +61,7 @@ Documento vivo: se actualiza a demanda. **Reconstruido el 25/07/2026** a partir 
 | D-37 | 29/07 | **Dos `LocalBusiness`**, uno por sede | Son dos negocios con dirección, teléfono y horario distintos. Es lo que Google necesita para el SEO local de cada ciudad, y el paso previo a las futuras páginas `/madrid` y `/granada` |
 | D-38 | 29/07 | En el `sitemap.xml` solo entra lo indexable | Incluir una URL con `noindex` es contradecirse y Search Console lo marca como error. Se deriva del mismo dato que el `noindex`, así que se rellena solo |
 | D-39 | 29/07 | Blog en markdown dentro de `content/blog`, con `gray-matter` y `marked` | Publicar un artículo es un commit y su historial es el de git: misma decisión que con los precios y por los mismos motivos. Las dos dependencias son de build y no llegan al navegador |
+| D-41 | 08/11 | **OnFix pasa a una sola sede: Granada.** Madrid queda en el Sheets con `Activa = No` y la web la ignora | El taller de Madrid ya no existe. Desactivar en lugar de borrar no obliga a rehacer el esquema del Sheets ni el exportador, y si se reabre una segunda sede la web la recupera sin tocar código |
 | D-40 | 29/07 | Frontmatter `borrador: true` = visible en `npm run dev`, fuera de producción | Permite escribir y revisar en local sin publicar, y sin que un borrador a medias se cuele en el sitemap |
 
 ---
@@ -154,6 +155,14 @@ Documento vivo: se actualiza a demanda. **Reconstruido el 25/07/2026** a partir 
 ---
 
 ## 6. Registro
+
+**08/11/2026 — una sola sede: Granada**
+- OnFix deja el taller de Madrid y pasa a ser OnFix Granada (D-41).
+- `sedes.json`: Madrid con `activa: false`. `reparaciones.json`: las 15 descripciones SEO dejan de nombrar Madrid. `politicas.json`: la condición de precios ya no habla de diferencias entre sedes. **Son ediciones a mano de JSON generados**: el Sheets tiene que llevar los mismos cambios antes de la próxima exportación, o los deshará.
+- Código: `variasSedes` en `tarifario.ts`. Con una sola sede no se pinta el selector de taller (cabecera, menú móvil, tarifario), no se escribe la cookie, la página de cookies dice que no hay ninguna, las rejillas de precio pasan a una columna y la tabla completa pierde la fila de cabecera por sede. Una cookie `onfix_sede=madrid` que quede de antes se ignora en lugar de dejar los precios en «a consultar».
+- Los precios de la sede inactiva ya no viajan al navegador en las landings de reparación.
+- Textos: home, /reparar, landings, contacto, sobre nosotros, vender, pie, cabecera, blog y metadatos hablan de un solo taller en Granada.
+- Verificado con build de producción: ninguna ruta tiene «Madrid» en el texto visible, y revisado a 1440 px y a 390 px.
 
 **02/08/2026 — verificar es mirar la página, no leer el HTML**
 

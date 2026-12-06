@@ -12,6 +12,7 @@ import {
   reparacionesPorCategoria,
   sedes,
   textoGarantia,
+  variasSedes,
 } from "@/lib/tarifario";
 import { CALIDADES, type Reparacion, type SedeSlug } from "@/lib/tipos";
 import { enlaceOtraMarca } from "@/lib/whatsapp";
@@ -20,19 +21,24 @@ export const metadata: Metadata = {
   title: "Precios de reparación de iPhone",
   description:
     "Tarifario de reparación de iPhone por modelo y calidad de repuesto, " +
-    "con el precio de nuestros talleres de Madrid y Granada.",
+    "con el precio de nuestro taller de Granada.",
   alternates: { canonical: "/reparar" },
 };
 
 /**
- * El «precio desde» de una reparación en las dos sedes.
+ * El «precio desde» de una reparación en cada sede activa.
  *
- * Las dos van siempre en el HTML: si solo se sirviera la sede preferida, los
- * precios de Granada no se indexarían nunca. La cookie solo resalta una.
+ * Todas van siempre en el HTML: si solo se sirviera la sede preferida, las
+ * demás no se indexarían nunca. La cookie solo resalta una. Hoy solo hay una
+ * activa, Granada, y la caja ocupa una sola columna.
  */
 function DesdePorSede({ reparacion }: { reparacion: Reparacion }) {
   return (
-    <div className="grid grid-cols-2 gap-px overflow-hidden rounded-md border border-filete bg-filete sm:w-72">
+    <div
+      className={`grid gap-px overflow-hidden rounded-md border border-filete bg-filete ${
+        variasSedes ? "grid-cols-2 sm:w-72" : "grid-cols-1 sm:w-40"
+      }`}
+    >
       {sedes.map((sede) => {
         const desde = precioDesde(reparacion.slug, sede.slug as SedeSlug);
         return (
@@ -68,14 +74,14 @@ function DesdePorSede({ reparacion }: { reparacion: Reparacion }) {
 export default function Reparar() {
   const grupos = reparacionesPorCategoria();
   // Para el aviso de «no es un iPhone» se usa el WhatsApp de la primera sede
-  // activa; en la landing de cada reparación ya se ofrecen las dos.
+  // activa.
   const otraMarca = sedes[0] ? enlaceOtraMarca(sedes[0], "dispositivo") : null;
 
   return (
     <>
       <CabeceraPagina
         titulo="Precios de reparación de iPhone"
-        entradilla="Cada reparación con su precio, su plazo y la garantía de cada calidad de repuesto. Los precios de Madrid y Granada no son los mismos, así que verás los dos."
+        entradilla="Cada reparación con su precio, su plazo y la garantía de cada calidad de repuesto. Precios de nuestro taller de Granada."
       />
 
       {/* --------------------------------------------- calidades y garantía */}

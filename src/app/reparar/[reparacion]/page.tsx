@@ -68,12 +68,21 @@ export default async function PaginaReparacion({ params }: Props) {
   const filas: FilaModelo[] = modelos.map((m) => {
     const t = getTarifa(m.slug, slug);
     const vacios = { original: null, premium: null, economica: null };
+    // Solo viajan al navegador los precios de las sedes activas: los de una
+    // sede inactiva no se pintan y no tienen por qué estar en la página.
+    const activa = (sede: SedeSlug) => !!t && sedes.some((s) => s.slug === sede);
     return {
       slug: m.slug,
       nombre: m.nombre,
       generacion: m.generacion,
-      precios: t?.precios ?? { madrid: vacios, granada: vacios },
-      publicable: t?.publicable ?? { madrid: false, granada: false },
+      precios: {
+        madrid: activa("madrid") ? t!.precios.madrid : vacios,
+        granada: activa("granada") ? t!.precios.granada : vacios,
+      },
+      publicable: {
+        madrid: activa("madrid") && t!.publicable.madrid,
+        granada: activa("granada") && t!.publicable.granada,
+      },
     };
   });
 
@@ -144,8 +153,8 @@ export default async function PaginaReparacion({ params }: Props) {
       <section className="contenedor py-12 md:py-16">
         <h2 className="display text-h2">¿Cuánto cuesta en tu iPhone?</h2>
         <p className="prosa mt-3 text-[0.9375rem] leading-relaxed text-gris">
-          El precio depende del modelo y de la calidad del repuesto. Verás
-          siempre el de los dos talleres, porque no coinciden.
+          El precio depende del modelo y de la calidad del repuesto. Elige el
+          tuyo y lo ves al momento.
         </p>
 
         <div className="mt-8">

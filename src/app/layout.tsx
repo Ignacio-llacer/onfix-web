@@ -3,7 +3,8 @@ import { Bebas_Neue, Manrope } from "next/font/google";
 import { Cabecera } from "@/components/Cabecera";
 import { PiePagina } from "@/components/PiePagina";
 import { Revelar } from "@/components/Revelar";
-import { SCRIPT_INICIAL } from "@/lib/sede-cliente";
+import { SCRIPT_JS, SCRIPT_SEDE } from "@/lib/sede-cliente";
+import { variasSedes } from "@/lib/tarifario";
 import { SITIO } from "@/lib/sitio";
 import "./globals.css";
 
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
   // El título de cada página NO lleva la marca: la añade esta plantilla.
   // Los textos SEO del tarifario están escritos contando con esto.
   title: {
-    default: "OnFix — Reparación de iPhone en Madrid y Granada",
+    default: "OnFix — Reparación de iPhone en Granada",
     template: "%s | OnFix",
   },
   description: SITIO.descripcion,
@@ -69,12 +70,16 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        {/* Antes de pintar: aplica la sede preferida —para que quien prefiera
-            Granada no vea un instante con Madrid resaltado— y marca que hay
-            JavaScript, que es lo que habilita las animaciones de entrada. Sin
-            esa marca la página se ve entera, sin animación, en lugar de
-            quedarse en blanco. */}
-        <script dangerouslySetInnerHTML={{ __html: SCRIPT_INICIAL }} />
+        {/* Antes de pintar: marca que hay JavaScript, que es lo que habilita
+            las animaciones de entrada. Sin esa marca la página se ve entera,
+            sin animación, en lugar de quedarse en blanco. Si hubiera más de
+            una sede activa, aplica también la preferida para que no se vea un
+            instante la otra resaltada. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: variasSedes ? SCRIPT_JS + SCRIPT_SEDE : SCRIPT_JS,
+          }}
+        />
       </head>
       <body className="flex min-h-dvh flex-col">
         <a href="#contenido" className="salto-contenido">

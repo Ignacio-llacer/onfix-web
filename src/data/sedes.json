@@ -7,7 +7,7 @@
     "direccion": "C. de Guzmán el Bueno, 89, Chamberí, 28015 Madrid",
     "horario": "L 10:00-14:30,17:00-21:00 | M 10:00-14:30,17:00-21:00 | X 10:00-14:30,17:00-21:00 | J 10:00-14:30,17:00-21:00 | V 10:00-14:30,17:00-22:00 | S 11:00-16:00 | D cerrado",
     "mapa": "https://www.google.com/maps/search/?api=1&query=C.+de+Guzm%C3%A1n+el+Bueno%2C+89%2C+28015+Madrid",
-    "activa": true,
+    "activa": false,
     "email": null
   },
   {

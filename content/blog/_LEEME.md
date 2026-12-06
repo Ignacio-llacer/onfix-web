@@ -37,7 +37,7 @@ Aquí empieza el artículo.
 | `fecha` | sí | `AAAA-MM-DD`. Ordena el listado y va al sitemap |
 | `resumen` | recomendable | La `meta description` y la entradilla. Dos líneas |
 | `reparacion` | no | Slug de una reparación. Añade al final un bloque con enlace a su precio |
-| `sede` | no | `madrid` o `granada`, para los artículos de intención local |
+| `sede` | no | `granada`, para los artículos de intención local |
 | `borrador` | no | `true` = se ve con `npm run dev` pero **no se publica** |
 
 Sin `titulo` el archivo se salta entero: es mejor eso que publicar una página con

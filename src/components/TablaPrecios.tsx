@@ -21,6 +21,7 @@ import {
   getTarifa,
   sedes,
   textoGarantia,
+  variasSedes,
 } from "@/lib/tarifario";
 import type { Calidad, Modelo, Reparacion, SedeSlug } from "@/lib/tipos";
 
@@ -42,9 +43,11 @@ export function TablaPrecios({
         </caption>
 
         <thead>
-          {/* Dos filas de cabecera: arriba el taller, abajo la calidad. El
-              colspan agrupa las calidades bajo su sede, que es lo que hace
-              legible una tabla de seis columnas. */}
+          {/* Con varias sedes, dos filas de cabecera: arriba el taller, abajo
+              la calidad. El colspan agrupa las calidades bajo su sede, que es
+              lo que hace legible una tabla de seis columnas. Con una sola sede
+              esa fila no dice nada y no se pinta. */}
+          {variasSedes && (
           <tr>
             <td className="border-b border-filete" />
             {sedes.map((sede) => (
@@ -63,6 +66,7 @@ export function TablaPrecios({
               </th>
             ))}
           </tr>
+          )}
           <tr>
             <th
               scope="col"

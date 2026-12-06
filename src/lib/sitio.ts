@@ -11,7 +11,7 @@ export const SITIO = {
   descriptor: "Soluciones que conectan",
   url: "https://onfix.es",
   descripcion:
-    "Servicio técnico de iPhone con taller propio en Madrid y Granada. " +
+    "Servicio técnico de iPhone con taller propio en Granada. " +
     "Precio por modelo y calidad de repuesto, y WhatsApp para lo que no encaje.",
 } as const;
 

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Navegacion } from "./Navegacion";
 import { SelectorSede } from "./SelectorSede";
-import { sedes } from "@/lib/tarifario";
+import { sedes, variasSedes } from "@/lib/tarifario";
 import { SITIO } from "@/lib/sitio";
 import { enlaceOtraMarca } from "@/lib/whatsapp";
 
@@ -24,15 +24,19 @@ export function Cabecera() {
           <span className="display text-[1.75rem] tracking-[0.06em]">
             {SITIO.nombre}
           </span>
-          <span className="rotulo hidden lg:block">iPhone · Madrid · Granada</span>
+          <span className="rotulo hidden lg:block">
+            {["iPhone", ...sedes.map((s) => s.nombre)].join(" · ")}
+          </span>
         </Link>
 
         <div className="flex items-center gap-5">
           <Navegacion sedes={opciones} />
 
-          <div className="hidden md:block">
-            <SelectorSede sedes={opciones} />
-          </div>
+          {variasSedes && (
+            <div className="hidden md:block">
+              <SelectorSede sedes={opciones} />
+            </div>
+          )}
 
           {whatsapp && (
             <a

@@ -4,7 +4,7 @@ import { horarioAgrupado, interpretarHorario } from "@/lib/horario";
 import { sedes } from "@/lib/tarifario";
 import { NAV_LEGAL, NAV_PRINCIPAL, SITIO } from "@/lib/sitio";
 
-/** Pie minimalista: navegación, legales y las dos sedes con su horario real. */
+/** Pie minimalista: navegación, legales y el taller con su horario real. */
 export function PiePagina() {
   const anio = new Date().getFullYear();
 
@@ -15,7 +15,7 @@ export function PiePagina() {
           <p className="display text-[1.75rem] tracking-[0.06em]">{SITIO.nombre}</p>
           <p className="rotulo mt-1">{SITIO.descriptor}</p>
           <p className="mt-5 max-w-[34ch] text-[0.9375rem] leading-relaxed text-gris">
-            Servicio técnico de iPhone con taller propio en Madrid y Granada.
+            Servicio técnico de iPhone con taller propio en Granada.
             Reparamos y compramos iPhone.
           </p>
         </div>
@@ -57,9 +57,13 @@ export function PiePagina() {
         </nav>
       </div>
 
-      {/* las dos sedes, con el horario que sale del tarifario */}
+      {/* las sedes activas, con el horario que sale del tarifario */}
       <div className="border-t border-filete">
-        <div className="contenedor grid gap-8 py-10 sm:grid-cols-2">
+        <div
+          className={`contenedor grid gap-8 py-10 ${
+            sedes.length > 1 ? "sm:grid-cols-2" : ""
+          }`}
+        >
           {sedes.map((sede) => {
             const bloques = horarioAgrupado(interpretarHorario(sede.horario));
             return (
@@ -90,7 +94,7 @@ export function PiePagina() {
 
       <div className="border-t border-filete">
         <div className="contenedor flex flex-col gap-2 py-6 text-[0.75rem] text-gris md:flex-row md:items-center md:justify-between">
-          <p>© {anio} {SITIO.nombre}. Talleres en Madrid y Granada.</p>
+          <p>© {anio} {SITIO.nombre}. Taller en Granada.</p>
           <p>
             <Marcador>razón social y CIF</Marcador>
           </p>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CabeceraPagina } from "@/components/CabeceraPagina";
+import { variasSedes } from "@/lib/tarifario";
 
 export const metadata: Metadata = {
   title: "Cookies",
@@ -9,14 +10,31 @@ export const metadata: Metadata = {
 
 /**
  * Esta página tiene que enumerar TODAS las cookies que ponga la web.
- * Ahora mismo hay exactamente una y es funcional, así que no hace falta banner
- * de consentimiento. Si algún día se añade analítica, esto cambia y hay que
- * montar el banner.
  *
- * onfix_sede se implementa en la FASE 2 y ya está documentada aquí para que no
- * se quede sin declarar.
+ * La única que existe es onfix_sede, y solo la escribe el selector de taller,
+ * que solo se pinta si hay más de una sede activa. Hoy hay una (Granada), así
+ * que la web no pone ninguna cookie. Si se reactiva una segunda sede, la
+ * declaración vuelve sola. Si algún día se añade analítica, esto cambia y hay
+ * que montar el banner de consentimiento.
  */
 export default function Cookies() {
+  if (!variasSedes) {
+    return (
+      <>
+        <CabeceraPagina titulo="Cookies" entradilla="Esta web no usa cookies." />
+        <div className="contenedor py-12">
+          <div className="prosa text-[0.9375rem] leading-relaxed text-gris">
+            <p>
+              No hay cookies de publicidad, ni de analítica, ni de terceros, ni
+              propias. No se comparte nada con nadie y no hace falta que aceptes
+              ningún aviso.
+            </p>
+          </div>
+        </div>
+      </>
+    );
+  }
+
   return (
     <>
       <CabeceraPagina
@@ -62,9 +80,8 @@ export default function Cookies() {
                   Funcional, propia
                 </td>
                 <td className="py-4 pr-4 align-top text-gris">
-                  Recuerda si prefieres ver los precios del taller de Madrid o
-                  del de Granada. Guarda solo eso: <code>madrid</code> o{" "}
-                  <code>granada</code>. No identifica a nadie y no se usa para
+                  Recuerda de qué taller prefieres ver los precios. Guarda solo
+                  el nombre del taller. No identifica a nadie y no se usa para
                   seguirte.
                 </td>
                 <td className="py-4 align-top text-gris">1 año</td>
@@ -76,8 +93,8 @@ export default function Cookies() {
         <div className="prosa mt-8 text-[0.9375rem] leading-relaxed text-gris">
           <p>
             Puedes borrarla desde los ajustes de tu navegador. Si lo haces, la
-            web te mostrará los precios de las dos sedes en lugar de destacar
-            una: no pierdes nada.
+            web te mostrará los precios de todos los talleres sin destacar
+            ninguno: no pierdes nada.
           </p>
         </div>
       </div>

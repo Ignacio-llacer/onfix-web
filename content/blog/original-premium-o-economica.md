@@ -45,8 +45,7 @@ móvil:
   reparar.
 - La garantía **cubre la pieza sustituida y la mano de obra**. No cubre golpes,
   humedad ni daños posteriores a la reparación.
-- Los **precios son finales, con IVA incluido**. Eso sí: pueden variar entre el
-  taller de Madrid y el de Granada.
+- Los **precios son finales, con IVA incluido**.
 
 ## Una excepción que conviene conocer
 

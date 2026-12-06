@@ -8,8 +8,8 @@ import { sedes } from "@/lib/tarifario";
 export const metadata: Metadata = {
   title: "Sobre nosotros",
   description:
-    "Dos talleres propios con técnicos propios, en Madrid y Granada. Cómo " +
-    "trabajamos y por qué publicamos los precios.",
+    "Taller propio con técnicos propios en Granada. Cómo trabajamos y por " +
+    "qué publicamos los precios.",
   alternates: { canonical: "/sobre-nosotros" },
 };
 
@@ -17,7 +17,7 @@ export default function SobreNosotros() {
   return (
     <>
       <CabeceraPagina
-        titulo="Dos talleres, técnicos propios"
+        titulo="Un taller, técnicos propios"
         entradilla="Ni intermediarios ni envíos a un laboratorio central: la reparación se hace en el taller donde dejas el móvil, y quien te atiende es quien la hace."
       />
 
@@ -64,7 +64,7 @@ export default function SobreNosotros() {
             </p>
             <p className="mt-4 leading-relaxed text-gris">
               Publicarlos nos obliga a sostenerlos, y a explicar por qué el mismo
-              cambio de pantalla cuesta distinto según la pieza y según el taller.
+              cambio de pantalla cuesta distinto según la pieza.
               Es más trabajo y menos margen de maniobra, pero es la única forma de
               que puedas comparar antes de escribirnos.
             </p>
@@ -77,10 +77,16 @@ export default function SobreNosotros() {
         </div>
       </section>
 
-      {/* -------------------------------------------------------- los talleres */}
+      {/* -------------------------------------------------------- el taller */}
       <section className="contenedor py-12 md:py-16">
-        <h2 className="display text-h2">Los talleres</h2>
-        <div className="mt-8 grid gap-8 md:grid-cols-2">
+        <h2 className="display text-h2">
+          {sedes.length > 1 ? "Los talleres" : "El taller"}
+        </h2>
+        <div
+          className={`mt-8 grid gap-8 ${
+            sedes.length > 1 ? "md:grid-cols-2" : "max-w-2xl"
+          }`}
+        >
           {sedes.map((sede) => {
             const bloques = horarioAgrupado(interpretarHorario(sede.horario));
             return (
@@ -121,7 +127,7 @@ export default function SobreNosotros() {
           </p>
           <p className="mt-5 leading-relaxed">
             <Marcador>nombres y función de cada persona</Marcador>
-            <Marcador>año de apertura de cada taller</Marcador>
+            <Marcador>año de apertura del taller</Marcador>
             <Marcador>años de experiencia en reparación</Marcador>
             <Marcador>formación o certificaciones, si las hay</Marcador>
             <Marcador>maquinaria real: estaciones de microsoldadura, laminadora, microscopio…</Marcador>

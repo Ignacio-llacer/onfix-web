@@ -15,7 +15,7 @@
  *    «consultar».
  *  - Cada celda es un taller: su precio, su garantía y su propio botón de
  *    WhatsApp. Así el mensaje lleva siempre la sede correcta sin pedirle al
- *    cliente un paso más, y las dos sedes se ven a la vez.
+ *    cliente un paso más, y todas las sedes activas se ven a la vez.
  *  - Si una calidad que sí aplica no tiene precio en esa sede, se dice
  *    «consultar» y el botón usa la plantilla sin precio. El precio no se
  *    inventa y el WhatsApp no desaparece.
@@ -137,8 +137,7 @@ export function PrecioPorModelo({
       <div aria-live="polite" className="mt-8">
         {!modelo ? (
           <p className="text-[0.9375rem] text-gris">
-            Elige el modelo y verás el precio de cada calidad en los dos
-            talleres.
+            Elige el modelo y verás el precio de cada calidad de repuesto.
           </p>
         ) : (
           <>
@@ -166,7 +165,11 @@ export function PrecioPorModelo({
                     )}
                   </div>
 
-                  <div className="grid grid-cols-2 divide-x divide-filete">
+                  <div
+                    className={`grid divide-x divide-filete ${
+                      sedes.length > 1 ? "grid-cols-2" : "grid-cols-1"
+                    }`}
+                  >
                     {sedes.map((sede) => {
                       const precio = modelo.precios[sede.slug][calidad.clave];
                       const href = enlace(sede, calidad.clave, precio);

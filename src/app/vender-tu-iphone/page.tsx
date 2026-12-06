@@ -9,7 +9,7 @@ import type { Plantillas } from "@/lib/tipos";
 export const metadata: Metadata = {
   title: "Vender tu iPhone: te lo compramos",
   description:
-    "Compramos tu iPhone en Madrid y Granada. Dinos el modelo y el estado y " +
+    "Compramos tu iPhone en Granada. Dinos el modelo y el estado y " +
     "cerramos el precio por WhatsApp, con la tasación hecha en el taller.",
   alternates: { canonical: "/vender-tu-iphone" },
 };

@@ -36,9 +36,9 @@ Footer (navegación secundaria):
 | `/` | Propuesta de valor (reparamos + compramos tu iPhone), confianza (años, garantía, técnicos, taller propio), accesos a los dos flujos, prueba social, CTA WhatsApp | Conversión y clasificación del visitante |
 | `/reparar` | Tarifario por modelo + reparación + calidad de repuesto. Diagnóstico gratuito, tiempos estimados, garantía por calidad. Todo lo que no sea iPhone → WhatsApp | Precio transparente sin tener que preguntar |
 | `/vender-tu-iphone` | Selector modelo + estado → contacto WhatsApp para cerrar precio. **No** precio automático: la tasación es más granular que un selector | Captar dispositivos |
-| `/sobre-nosotros` | Madrid + Granada, taller propio, maquinaria, quiénes somos | Credibilidad |
-| `/blog` | Contenido mixto: genérico + intención local (Madrid / Granada) | SEO |
-| `/contacto` | WhatsApp como canal principal, mapa, horarios de las dos sedes | Cierre |
+| `/sobre-nosotros` | Taller propio en Granada, maquinaria, quiénes somos | Credibilidad |
+| `/blog` | Contenido mixto: genérico + intención local (Granada) | SEO |
+| `/contacto` | WhatsApp como canal principal, mapa, horario del taller | Cierre |
 
 ## Decisiones cerradas
 
@@ -52,4 +52,4 @@ Footer (navegación secundaria):
 - Enfoque editorial del blog: ¿nace con contenido mixto (genérico + local) o solo genérico y lo local se suma después?
 - ¿Landings por reparación (`/reparar/[reparacion]`) en el lanzamiento o en fase 2?
 - ¿Hay landing B2B para tiendas / mayoristas, o el tarifario B2B se queda como documento comercial fuera de la web?
-- Páginas por sede (`/madrid`, `/granada`) para SEO local: ¿sí o se resuelve desde `/contacto` + blog local?
+- ~~Páginas por sede (`/madrid`, `/granada`)~~: cerrado. Desde noviembre de 2026 solo hay taller en Granada y toda la web es local.

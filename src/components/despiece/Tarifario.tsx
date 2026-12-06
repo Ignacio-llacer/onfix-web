@@ -2,7 +2,7 @@
 
 /**
  * El explorador del tarifario: eliges reparación, modelo y calidad de
- * repuesto, y ves el despiece y el precio de las dos sedes.
+ * repuesto, y ves el despiece y el precio.
  *
  * Un solo componente de cliente porque las partes comparten estado.
  *
@@ -107,8 +107,12 @@ export function Tarifario({
       : reparacion.calidades[0].clave;
 
   /* Antes de hidratar no se sabe la sede preferida: se usa la primera, que es
-     un valor válido y no un hueco. */
-  const sedeFoco = sedePreferida ?? sedes[0].slug;
+     un valor válido y no un hueco. Y una cookie que apunte a una sede que ya
+     no está activa —quedan de cuando había dos— se ignora: si no, el precio
+     saldría «a consultar» aunque esté publicado. */
+  const sedeFoco =
+    sedes.find((s) => s.slug === sedePreferida)?.slug ?? sedes[0].slug;
+  const variasSedes = sedes.length > 1;
 
   function precio(sede: SedeSlug, cal: Calidad): number | null {
     return publicados[`${modelo!.slug}--${reparacion!.slug}`]?.[sede]?.[cal] ?? null;
@@ -177,10 +181,12 @@ export function Tarifario({
           </select>
         </div>
 
-        <div className="flex items-center justify-between gap-4">
-          <span className="rotulo">Tu taller</span>
-          <SelectorSede sedes={sedes} />
-        </div>
+        {variasSedes && (
+          <div className="flex items-center justify-between gap-4">
+            <span className="rotulo">Tu taller</span>
+            <SelectorSede sedes={sedes} />
+          </div>
+        )}
       </div>
 
       {/* ============================================= elegir, en escritorio */}
@@ -209,13 +215,15 @@ export function Tarifario({
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center gap-x-3.5 gap-y-3">
-          <span className="rotulo min-w-24">Tu taller</span>
-          <SelectorSede sedes={sedes} />
-          <span className="text-[0.75rem] text-gris">
-            Se marca la tuya. Las dos siguen a la vista.
-          </span>
-        </div>
+        {variasSedes && (
+          <div className="mt-4 flex flex-wrap items-center gap-x-3.5 gap-y-3">
+            <span className="rotulo min-w-24">Tu taller</span>
+            <SelectorSede sedes={sedes} />
+            <span className="text-[0.75rem] text-gris">
+              Se marca la tuya. Las demás siguen a la vista.
+            </span>
+          </div>
+        )}
       </div>
 
       {/* ================================== índice · despiece · ficha
@@ -333,8 +341,12 @@ export function Tarifario({
             })}
           </div>
 
-          {/* las dos sedes, siempre las dos */}
-          <div className="mt-5 grid grid-cols-2 gap-px border border-filete bg-filete">
+          {/* todas las sedes activas a la vez; hoy, solo Granada */}
+          <div
+            className={`mt-5 grid gap-px border border-filete bg-filete ${
+              variasSedes ? "grid-cols-2" : "grid-cols-1"
+            }`}
+          >
             {sedes.map((s) => {
               const p = precio(s.slug, calidad);
               const href = enlace(s, calidad);

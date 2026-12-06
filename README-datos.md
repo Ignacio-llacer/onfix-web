@@ -70,7 +70,7 @@ Todos en `src/data/`, y todos se importan directamente en los componentes: no ha
 | `tarifas.json` | Una entrada por modelo × reparación, con los seis precios y si es publicable en cada sede |
 | `modelos.json` | Catálogo de modelos con slug, generación y tipo de pantalla |
 | `reparaciones.json` | Catálogo de reparaciones con calidades aplicables, tiempos y textos SEO |
-| `sedes.json` | Madrid y Granada: WhatsApp, teléfono, dirección, horario, mapa y email |
+| `sedes.json` | Las sedes del Sheets: WhatsApp, teléfono, dirección, horario, mapa, email y si está activa. Hoy solo Granada está activa; Madrid sigue con `Activa = No` y la web la ignora |
 | `plantillas.json` | Los mensajes prerellenados de WhatsApp, con sus huecos entre llaves |
 | `servicios.json` | Diagnóstico, limpieza por líquido, envío, urgencia |
 | `placa-base.json` | Microsoldadura por nivel, grupo de modelos y sede |

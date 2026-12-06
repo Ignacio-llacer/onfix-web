@@ -33,7 +33,7 @@ Los precios de venta al público sí, porque ya se muestran en la web. Lo demás
 
 ## 1. Qué es OnFix
 
-Servicio técnico de iPhone con **dos talleres propios: Madrid y Granada**. Dos líneas de negocio:
+Servicio técnico de iPhone con **un taller propio en Granada**: OnFix Granada. Hasta noviembre de 2026 hubo también un taller en Madrid, que ya no existe (ver «Una sola sede» en §4). Dos líneas de negocio:
 
 1. **Reparación** de iPhone, con tarifario público.
 2. **Compra de iPhone** a particulares, con tasación real.
@@ -70,11 +70,13 @@ Esto es el corazón del proyecto. Detalle completo en `README-datos.md`.
 
 La web **no** consulta Google en tiempo de ejecución. Importa los JSON directamente. Sin base de datos, sin CMS, sin llamadas de red para los precios.
 
-**Dimensiones del precio.** Cada reparación tiene **seis precios**: tres calidades de repuesto (`original`, `premium`, `economica`) × dos sedes (`madrid`, `granada`). Los precios de Madrid y Granada **son distintos**. No asumas nunca que coinciden ni derives uno del otro.
+**Dimensiones del precio.** El Sheets mantiene **seis precios** por reparación: tres calidades de repuesto (`original`, `premium`, `economica`) × dos sedes (`madrid`, `granada`). Los precios de cada sede son independientes: nunca derives uno del otro.
+
+**Una sola sede.** OnFix ya no tiene taller en Madrid. La sede sigue en la hoja `Sedes` con `Activa = No`, así que el exportador la mantiene en los JSON y la web la ignora: `sedes` (en `src/lib/tarifario.ts`) solo trae las activas. Con una sola sede activa (`variasSedes === false`), la web no pinta selector de taller, no escribe la cookie `onfix_sede`, no manda al navegador precios de la sede inactiva y enseña una sola columna de precios. Si algún día se reactiva una segunda sede, todo eso vuelve sin tocar código. **Los textos de la web hablan de un solo taller en Granada**: no escribas «Madrid» ni «los dos talleres» en ningún texto.
 
 **Cobertura.** Solo iPhone, desde iPhone X / 11 en adelante. 29 modelos × 15 reparaciones = 435 combinaciones. Cualquier otra marca o dispositivo no aparece en el tarifario y va directo a WhatsApp.
 
-**El campo `publicable`.** En `tarifas.json`, cada registro trae `publicable: { madrid, granada }`. Ya combina tres condiciones: visible en esa sede, con al menos un precio en esa sede, y modelo activo. **Úsalo tal cual. No recalcules esa lógica en los componentes.**
+**El campo `publicable`.** En `tarifas.json`, cada registro trae `publicable: { madrid, granada }`. Ya combina tres condiciones: visible en esa sede, con al menos un precio en esa sede, y modelo activo. **Úsalo tal cual, y solo para sedes activas. No recalcules esa lógica en los componentes.**
 
 **No todas las calidades aplican a todas las reparaciones.** Consulta `aplica` en `reparaciones.json`. Ejemplos: el laminado de pantalla solo existe en calidad original (se reutiliza el panel del cliente); la bandeja SIM solo en económica. Si una calidad no aplica, no la muestres ni con guión ni con «consultar».
 
@@ -91,7 +93,7 @@ El enlace de WhatsApp se construye con el número de la sede (`sedes.json`) y ll
 
 ## 6. Convenciones
 
-**Stack.** Next.js con App Router. TypeScript. Sin CMS, sin base de datos. Despliegue en Vercel, rama `main` = producción.
+**Stack.** Next.js con App Router. TypeScript. Sin CMS, sin base de datos. Exportación estática (`output: "export"`, sale a `out/`) desplegada en **Cloudflare Pages**, rama `main` = producción. Las redirecciones van en `public/_redirects`, no en `next.config.ts`.
 
 **Dependencias.** Cada una se justifica. El problema de la web actual es precisamente el exceso de piezas que no aportan nada. `xlsx` va como `devDependency`: solo la usa el exportador, no el runtime.
 
@@ -131,7 +133,7 @@ Pendiente:
 - **No añadas catálogo, carrito ni pasarela de pago.**
 - **No metas `localStorage` ni almacenamiento de navegador** para los datos del tarifario: son estáticos y vienen del JSON.
 - **No dupliques la lógica de `publicable`.**
-- **No asumas que Madrid y Granada comparten precio, horario, teléfono o catálogo de reparaciones.**
+- **No vuelvas a meter Madrid en la web**, ni en textos ni en datos que viajen al navegador. Está inactiva en el Sheets a propósito.
 
 ## 9. Actualizar los precios
 

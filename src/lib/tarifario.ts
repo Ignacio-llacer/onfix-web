@@ -10,10 +10,10 @@
  *
  *   1. `publicable[sede]` se consume tal cual. Ya combina visibilidad, tener
  *      al menos un precio en esa sede y que el modelo esté activo.
- *   2. Madrid y Granada son independientes. Ninguna función deriva el precio de
- *      una sede del de la otra, y todas reciben la sede como argumento — nunca
- *      hay una sede por defecto escondida, para que añadir /madrid y /granada
- *      después sea pasarles una sede fija.
+ *   2. Las sedes son independientes. Ninguna función deriva el precio de una
+ *      sede del de otra, y todas reciben la sede como argumento — nunca hay una
+ *      sede por defecto escondida. Hoy solo hay una activa (Granada); Madrid
+ *      sigue en el Sheets marcada como inactiva y no se muestra en ningún sitio.
  */
 
 import modelosJson from "@/data/modelos.json";
@@ -44,6 +44,14 @@ export const modelos: Modelo[] = (modelosJson as Modelo[])
 export const reparaciones = reparacionesJson as Reparacion[];
 
 export const sedes: Sede[] = (sedesJson as Sede[]).filter((s) => s.activa);
+
+/**
+ * ¿Hay más de un taller activo? Hoy no: OnFix es solo Granada, y Madrid queda
+ * en el Sheets como sede inactiva. Con una sola sede no hay nada que elegir:
+ * ni selector, ni cookie, ni columnas por sede. Si algún día se reactiva una
+ * segunda, todo eso vuelve solo.
+ */
+export const variasSedes = sedes.length > 1;
 
 export const condiciones = politicas.condiciones;
 
