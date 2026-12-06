@@ -1,6 +1,9 @@
 import type { MetadataRoute } from "next";
 import { SITIO } from "@/lib/sitio";
 
+// Exportación estática: se genera una vez en el build, como el resto de la web.
+export const dynamic = "force-static";
+
 /**
  * robots.txt.
  *

@@ -1,0 +1,7 @@
+# Redirecciones de Cloudflare Pages: las URLs del WordPress antiguo de onfix.es
+# hacia su equivalente en la web nueva. Una por línea:
+#
+#   /url-antigua   /url-nueva   301
+#
+# 301 = mudanza permanente: Google pasa el posicionamiento a la URL nueva.
+# Pendiente: rellenar con el listado de URLs vivas del WordPress (su sitemap).

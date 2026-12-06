@@ -7,7 +7,11 @@ import { getReparacion } from "@/lib/tarifario";
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return articulos().map((a) => ({ slug: a.slug }));
+  const slugs = articulos().map((a) => ({ slug: a.slug }));
+  // Con `output: "export"`, Next rechaza una ruta dinámica que no genera
+  // ninguna página. Mientras no haya artículos publicados (solo borradores),
+  // se genera un marcador que cae en notFound() más abajo.
+  return slugs.length > 0 ? slugs : [{ slug: "_sin-articulos" }];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -84,7 +88,7 @@ export default async function Articulo({ params }: Props) {
             </h2>
             <p className="mt-2 text-[0.9375rem] leading-relaxed text-gris">
               El precio de {reparacion.nombre.toLowerCase()} está publicado por
-              modelo y calidad de repuesto, para los dos talleres.
+              modelo y calidad de repuesto.
             </p>
             <Link
               href={`/reparar/${reparacion.slug}`}

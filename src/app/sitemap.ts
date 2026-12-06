@@ -3,6 +3,9 @@ import { articulos } from "@/lib/blog";
 import { SITIO } from "@/lib/sitio";
 import { reparaciones, tienePrecioPublicado } from "@/lib/tarifario";
 
+// Exportación estática: se genera una vez en el build, como el resto de la web.
+export const dynamic = "force-static";
+
 /**
  * Sitemap.
  *

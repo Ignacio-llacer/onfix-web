@@ -9,12 +9,14 @@ const nextConfig: NextConfig = {
     root: path.resolve(import.meta.dirname),
   },
 
-  // Las redirecciones de las URLs del WordPress actual entran aquí en cuanto
-  // tengamos el listado de direcciones vivas. Cada slug que se mueva obliga a
-  // añadir su redirección: el slug es la URL.
-  async redirects() {
-    return [];
-  },
+  // Exportación estática: `next build` deja la web entera en `out/` como HTML,
+  // CSS y JS, que es lo que sirve Cloudflare Pages. No hay servidor.
+  //
+  // Consecuencia: `redirects()` aquí no funciona con `output: "export"`. Las
+  // redirecciones de las URLs del WordPress actual van en `public/_redirects`,
+  // que Cloudflare lee directamente. Cada slug que se mueva obliga a añadir su
+  // línea allí: el slug es la URL.
+  output: "export",
 };
 
 export default nextConfig;
